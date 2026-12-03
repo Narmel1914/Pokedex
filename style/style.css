@@ -1,0 +1,151 @@
+@import url("https://fonts.googleapis.com/css2?family=Economica:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:ital,wght@0,300..900;1,300..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Arima:wght@100..700&family=Economica:ital,wght@0,400;0,700;1,400;1,700&family=Palanquin:wght@100;200;300;400;500;600;700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  margin: 0px;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+}
+
+header {
+  width: 100%;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  background-color: #09212a;
+}
+
+main {
+  background-color: #06171e;
+  height: calc(100vh - 146px);
+  width: 100%;
+}
+h1 {
+  color: white;
+}
+.logo_und_titel {
+  width: 215px;
+  background-color: #09212a;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+}
+
+.logo_titel > h3 {
+  color: #ffffff;
+  font-family: "Palanquin", sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  display: flex;
+  justify-items: left;
+}
+.logo > img {
+  width: 80px;
+}
+#loading-poke {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 40px auto;
+}
+
+.spinner-border {
+  display: flex;
+  justify-content: center;
+  padding: 32px;
+}
+#pokemon_view_top {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+.carousel_single_pokemon {
+  background-color: aqua;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+#big_img {
+  width: 40px;
+  height: 40px;
+}
+.footer_wrapper {
+  background-color: #09212a;
+}
+
+.content_footer {
+  width: 100%;
+  margin-top: -1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: center;
+}
+
+.content_footer {
+  width: 225px;
+}
+
+.footer_top {
+  width: 133px;
+  display: flex;
+  flex-direction: row;
+  align-self: center;
+  justify-self: center;
+  margin-top: 16px;
+}
+
+.logo_footer > img {
+  width: 30px;
+}
+
+.logo_titel_footer > h3 {
+  color: #fff;
+}
+
+.footer_bottom {
+  width: 225px;
+  margin-bottom: 15px;
+}
+
+.copyright_titel > h3 {
+  font-family: "Figtree", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: #969696;
+}
+
+#pokemon_view_top {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+#pokemon_wrapper_ {
+  display: flex;
+  flex-direction: column;
+}
+.name_id_pokemon {
+  max-width: 320px;
+  display: flex;
+  flex-wrap: row;
+  gap: 50px;
+  color: #ffffff;
+  background-color: #09212a;
+  font-family: "Palanquin", sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+}
+#big_img- {
+  width: 40px;
+  height: 40px;
+  display: flex;
+}

@@ -1,0 +1,33 @@
+@media screen and (max-width: 1920px) {
+  header {
+    padding: 0px max(120px, calc(50% - 720px));
+  }
+
+  footer {
+    padding: 0px max(120px, calc(50% - 720px));
+  }
+}
+
+@media screen and (max-width: 1440px) {
+  .content_header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+@media screen and (max-width: 320px) {
+  .content_header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  header {
+    padding: 0px max(16px, calc(50% - 720px));
+    width: 100%;
+    display: flex;
+  }
+  .logo_und_titel {
+    justify-content: center;
+  }
+}

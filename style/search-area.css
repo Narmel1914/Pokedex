@@ -1,0 +1,28 @@
+.header-content {
+  display: flex;
+  flex-direction: row;
+  align-content: space-between;
+  justify-content: space-between;
+  gap: 1000px;
+}
+.downnav {
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+.downnav a.active {
+  background-color: #09212a;
+  color: white;
+}
+.downnav input[type="text"] {
+  display: flex;
+  float: right;
+  padding: 6px;
+  border: none;
+  margin-top: 8px;
+  margin-right: 16px;
+  font-size: 17px;
+  width: 100%;
+}
