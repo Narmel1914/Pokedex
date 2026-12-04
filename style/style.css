@@ -8,7 +8,7 @@
 
 body {
   width: 100%;
-  height: 100vh;
+  height: auto;
 }
 
 header {
@@ -23,6 +23,11 @@ main {
   background-color: #06171e;
   height: calc(100vh - 146px);
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  justify-self: center;
+  gap: 30px;
 }
 h1 {
   color: white;
@@ -52,6 +57,8 @@ h1 {
   justify-content: center;
   align-items: center;
   margin: 40px auto;
+  position: absolute;
+  inset: 0;
 }
 
 .spinner-border {
@@ -59,22 +66,33 @@ h1 {
   justify-content: center;
   padding: 32px;
 }
-#pokemon_view_top {
+.poke_view_top {
   width: 100%;
   display: flex;
   flex-direction: row;
   gap: 20px;
+  flex-wrap: wrap;
+  position: relative;
 }
 .carousel_single_pokemon {
-  background-color: aqua;
   width: 100%;
   display: flex;
   flex-direction: row;
-  gap: 20px;
+  gap: 2px;
 }
-#big_img {
-  width: 40px;
-  height: 40px;
+button:not(:disabled) {
+  cursor: pointer;
+  border: none;
+  color: #06171e;
+}
+#name_pokemon- {
+  background-color: #09212a;
+}
+
+img[id^="big_img-"] {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
 }
 .footer_wrapper {
   background-color: #09212a;
@@ -122,30 +140,63 @@ h1 {
   color: #969696;
 }
 
-#pokemon_view_top {
+.poke_view_top {
   width: 100%;
-  height: auto;
+  height: 100px;
   display: flex;
   flex-direction: row;
   justify-content: space-around;
 }
 #pokemon_wrapper_ {
+  width: 120px;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  border: 2px solid red;
 }
 .name_id_pokemon {
   max-width: 320px;
   display: flex;
-  flex-wrap: row;
-  gap: 50px;
+  flex-wrap: nowrap;
+  gap: 5px;
   color: #ffffff;
-  background-color: #09212a;
+
   font-family: "Palanquin", sans-serif;
   font-weight: 700;
-  font-size: 30px;
+  font-size: 16px;
 }
 #big_img- {
   width: 40px;
   height: 40px;
   display: flex;
+}
+.overview_poke {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-items: center;
+  align-self: center;
+  gap: 10px;
+}
+.get_more_data {
+  max-width: 1440px;
+  width: 100%;
+  height: 75vh;
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+  border: 3px solid red;
+  overflow-y: auto;
+}
+
+.btn-more-data {
+  cursor: pointer;
+  width: 250px;
+  height: auto;
+  border-radius: 30px;
+  background-color: green;
+  color: black;
+  font-size: 24px;
+  font-family: 900;
 }
