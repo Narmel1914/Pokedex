@@ -19,7 +19,7 @@ function filterAndsShowsNames(filterWord) {
     let first3Words = document.getElementById('id_filter' + ID);
     filter = first3Words.value.trim();
 
-    const filterWord = filterWord.length;
+    const filterWord = filter.length;
 
 
     currentNames = allNames.filter(name => name.includes(filterWord));

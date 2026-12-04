@@ -75,10 +75,19 @@ h1 {
   position: relative;
 }
 .carousel_single_pokemon {
-  width: 100%;
+  /*width: 100%;*/
   display: flex;
   flex-direction: row;
+  align-self: center;
+  justify-self: center;
+  align-items: center;
   gap: 2px;
+
+  overflow: hidden;
+}
+.icon_bg_poke {
+  display: flex;
+  border: 2px solid blue;
 }
 button:not(:disabled) {
   cursor: pointer;
@@ -90,8 +99,8 @@ button:not(:disabled) {
 }
 
 img[id^="big_img-"] {
-  width: 100px;
-  height: 100px;
+  width: 200px;
+  height: 200px;
   object-fit: cover;
 }
 .footer_wrapper {
@@ -147,12 +156,45 @@ img[id^="big_img-"] {
   flex-direction: row;
   justify-content: space-around;
 }
-#pokemon_wrapper_ {
-  width: 120px;
+
+.pokemon_wrapper_cards {
+  width: 256px;
+  height: 128px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-content: center;
+  justify-content: center;
   border: 2px solid red;
+  gap: 20px;
+  border-radius: 30px;
+}
+.card_poke_top {
+  display: flex;
+  width: 300px;
+  height: 300px;
+
+  display: flex;
+  flex-direction: column;
+  align-content: space-around;
+  align-items: center;
+  justify-items: center;
+  border-top-right-radius: 30px;
+  border-top-left-radius: 30px;
+}
+.card_poke_bottom {
+  width: 300px;
+  height: 279px;
+  border-bottom-right-radius: 30px;
+  border-bottom-left-radius: 30px;
+}
+.menu_poke {
+  width: 300px;
+  display: flex;
+  border: 2px solid #09212a;
+  background-color: #09212a;
+  justify-content: center;
+  align-content: center;
+  gap: 10px;
 }
 .name_id_pokemon {
   max-width: 320px;
@@ -160,10 +202,11 @@ img[id^="big_img-"] {
   flex-wrap: nowrap;
   gap: 5px;
   color: #ffffff;
-
   font-family: "Palanquin", sans-serif;
-  font-weight: 700;
-  font-size: 16px;
+  font-weight: 900;
+  font-size: 24px;
+  display: flex;
+  justify-content: space-between;
 }
 #big_img- {
   width: 40px;
@@ -187,6 +230,7 @@ img[id^="big_img-"] {
 
   justify-content: space-between;
   border: 3px solid red;
+  border-radius: 30px;
   overflow-y: auto;
 }
 
@@ -196,7 +240,51 @@ img[id^="big_img-"] {
   height: auto;
   border-radius: 30px;
   background-color: green;
-  color: black;
+  border: 2px solid red;
+
   font-size: 24px;
   font-family: 900;
+}
+
+[type="button"]:not(:disabled),
+[type="reset"]:not(:disabled),
+[type="submit"]:not(:disabled),
+button:not(:disabled) {
+  cursor: pointer;
+  color: white;
+}
+.icon_bg_poke .poke-button {
+  background-color: var(--poke-color);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.icon_bg_poke .poke-button:hover {
+  filter: brightness(0.85);
+}
+.type-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.type-badge {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+a {
+  color: #ffffff;
+  font-family: "Figtree", sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  text-decoration: none;
+  border-bottom: orangered;
 }

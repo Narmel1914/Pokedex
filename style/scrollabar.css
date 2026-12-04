@@ -1,7 +1,7 @@
 .poke_view_top {
   --sb-track-color: #363534;
   --sb-thumb-color: #fdeadc;
-  --sb-size: 8px;
+  --sb-size: 6px;
 }
 
 .poke_view_top::-webkit-scrollbar {

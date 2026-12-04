@@ -1,19 +1,58 @@
-function getSingleImagetemplate(obj, ID) {
+function getSingleImagetemplate(obj, ID, bgColor, typeName, iconUrl) {
     return /*html*/ `
     
-            <article id="pokemon_wrapper_${ID}">
-                <div class="name_id_pokemon">
-                    <div id="id_pokemon-${ID}">#${obj.id}</div>
-                    <div id="name_pokemon-${ID}">${obj.species.name}</div>
-                </div>
-                <div class="carousel_single_pokemon">
+            <article id="pokemon_wrapper_${ID}" class="pokemon_wrapper_card" >
+                <div class="card_poke_top">
+                    <div class="name_id_pokemon" >
+                        <div id="id_pokemon-${ID}">#${obj.id}</div>
+                        <div id="name_pokemon-${ID}" >${obj.species.name}</div>
+                    </div>
+
+                    <div class="carousel_single_pokemon" style="background-color:${bgColor}">
                     
                         <img id="big_img-${ID}" src="${obj.sprites.other.home.front_default}" alt="" tabindex="">    
                     
+                    </div>
+                    <div class="type-badge" style="background-color:: ${bgColor}">
+                       <img src="${iconUrl}" alt="${typeName}" class="type-icon-img">
+                    </div>
+
                 </div>
-                <div class="icon_bg_poke">
-                        <h6>img</h6>
+                
+                <div class="card_poke_bottom">
+                    <div class="poke_menu_info">
+                        <div class="menu_poke" id="id_menu_${ID}">
+                            <a href="#About" id="about-${ID}" target="_self">About</a>
+                            <a href="#Base Stats" id="stats-${ID}">Base Stats</a>
+                            <a href="#Gender" id="gender-${ID}">Gender</a>
+                            <a href="#Shiny" id="shiny-${ID}">Shiny</a>
+                        </div>
+                        <div class="About">
+                            <table class="about-table-poke">
+                                <thead>  
+                                    <tr>
+                                        <th class="Species">Species</th>
+                                        <td id="name_species-${ID}"></td>
+                                    </tr>
+                                    <tr>
+                                        <th class="Height">Height</th>
+                                        <td id="height-${ID}"></td>
+                                    </tr>
+                                    <tr>
+                                        <th class="Weight">Weight</th>
+                                        <td id="weight-${ID}"></td>
+                                    </tr>
+                                    <tr>
+                                        <th class="Abilities">Abilities</th>
+                                        <td id="abilities-${ID}"></td>
+                                    </tr>
+                                </thead>
+                            </table> 
+                        </div>
+                    </div>
+
                 </div>
+                
             </article>
 
   
@@ -22,7 +61,8 @@ function getSingleImagetemplate(obj, ID) {
 }
 
 
-
 /* <button class="arrow arrow-left" id="prev-${ID}">&#10094;</button>
 <button class="arrow arrow-right" id="next-${ID}">&#10095;</button>
+allPokemeonImages[0].types[0].type.name
+allPokemeonImages[0].types[0].type.url
 */
