@@ -22,33 +22,46 @@ function getSingleImagetemplate(obj, ID, bgColor, typeName, iconUrl) {
                 <div class="card_poke_bottom">
                     <div class="poke_menu_info">
                         <div class="menu_poke" id="id_menu_${ID}">
-                            <a href="#About" id="about-${ID}" target="_self">About</a>
-                            <a href="#Base Stats" id="stats-${ID}">Base Stats</a>
-                            <a href="#Gender" id="gender-${ID}">Gender</a>
-                            <a href="#Shiny" id="shiny-${ID}">Shiny</a>
+                            <a href="#About" id="about-${ID}" class="tab-link active" onclick="showTab(event, ${ID}, 'about')">About</a>
+                            <a href="#Base Stats" id="stats-${ID}" class="tab-link" onclick="showTab(event, ${ID}, 'stats')">Base Stats</a>
+                            <a href="#Gender" id="gender-${ID}" class="tab-link" onclick="showTab(event, ${ID}, 'gender')">Gender</a>
+                            <a href="#Shiny" id="shiny-${ID}" class="tab-link" onclick="showTab(event, ${ID}, 'shiny')">Shiny</a>
                         </div>
-                        <div class="About">
+                        <div class="tab-content" id="about-content-${ID}">
                             <table class="about-table-poke">
                                 <thead>  
                                     <tr>
-                                        <th class="Species">Species</th>
-                                        <td id="name_species-${ID}"></td>
+                                        <th class="Species">Species:</th>
+                                        <td id="name_species-${ID}">${obj.species.name}</td>
                                     </tr>
                                     <tr>
-                                        <th class="Height">Height</th>
-                                        <td id="height-${ID}"></td>
+                                        <th class="Height">Height:</th>
+                                        <td id="height-${ID}">${obj.height}"  (${getInfoInInch(ID)})</td>
                                     </tr>
                                     <tr>
-                                        <th class="Weight">Weight</th>
-                                        <td id="weight-${ID}"></td>
+                                        <th class="Weight">Weight:</th>
+                                        <td id="weight-${ID}">${obj.weight} lbs  (${getInfoInPfund(ID)})</td>
                                     </tr>
-                                    <tr>
-                                        <th class="Abilities">Abilities</th>
-                                        <td id="abilities-${ID}"></td>
+                                    <tr>   
+                                        <th class="Abilities">Abilities:</th>
+                                        <td id="abilities-${ID}">${getInfoAbility(obj)}</td>
                                     </tr>
                                 </thead>
                             </table> 
                         </div>
+
+                        <div id="stats-content-${ID}" class="tab-content" style="display: none;">
+                            <p>The statistics will appear here...</p>
+                        </div>
+
+                        <div id="gender-content-${ID}" class="tab-content" style="display: none;">
+                            <p>The genre goes here...</p>
+                        </div>
+
+                        <div id="shiny-content-${ID}" class="tab-content" style="display: none;">
+                            <p>The Shiny image goes here.</p>
+                        </div>
+
                     </div>
 
                 </div>
@@ -65,4 +78,5 @@ function getSingleImagetemplate(obj, ID, bgColor, typeName, iconUrl) {
 <button class="arrow arrow-right" id="next-${ID}">&#10095;</button>
 allPokemeonImages[0].types[0].type.name
 allPokemeonImages[0].types[0].type.url
+obj.abilities[0].ability.name
 */

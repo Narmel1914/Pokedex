@@ -31,6 +31,7 @@ const typeUrlMap = {
     fighting: "7", poison: "8", ground: "9", flying: "10", psychic: "11",
     bug: "12", rock: "13", ghost: "14", dragon: "15", dark: "16", steel: "17", fairy: "18"
 };
+
 function init() {
     loadAllPokemon();
 }
@@ -94,7 +95,7 @@ async function getTypeIcon(typeName) {
 
     // We use ‘?.’ to avoid errors if the API cannot find the image
     iconUrl = data.sprites?.["generation-viii"]?.["sword-shield"]?.symbol_icon;
-    console.log(`Icon URL for the type ${data.name}:`, iconUrl);
+    //console.log(`Icon URL for the type ${data.name}:`, iconUrl);
     return iconUrl;
 }
 
@@ -112,7 +113,7 @@ function disableLoadingSpinner() {
 async function loadAllPokemon() {
 
     for (let j = 1; j <= NUMBER_OF_CALLS; j++) {
-        console.log("Call Api n°" + j + " — offset = " + OFFSET_INDEX);
+        //console.log("Call Api n°" + j + " — offset = " + OFFSET_INDEX);
         await listPokemon();
     }
 }
