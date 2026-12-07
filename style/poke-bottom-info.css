@@ -16,7 +16,7 @@ a {
   display: none;
 }
 .tab-content.active {
-  display: block;
+  display: flex;
 }
 table {
   border-collapse: collapse;
@@ -49,8 +49,7 @@ tr {
   margin-top: 15px;
   padding: 10px;
   background-color: #f8f9fa;
-  border-radius: 12px;
-  /*box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);*/
+  border-radius: 25px;
 }
 
 .chart-container canvas {

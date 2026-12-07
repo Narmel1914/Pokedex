@@ -28,7 +28,7 @@
     align-items: center;
   }
   header {
-    padding: 0px max(16px, calc(50% - 720px));
+    padding: 0px max(64spx, calc(50% - 720px));
     width: 100%;
     display: flex;
   }
@@ -39,5 +39,25 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+  }
+  .header-content {
+    padding: 0;
+
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .logo_titel > h3 {
+    font-weight: 500;
+    font-size: 24px;
+  }
+  .get_more_data {
+    max-width: 300px;
+    overflow-y: hidden;
+  }
+  .menu_poke {
+    display: flex;
+    justify-content: center;
+    align-content: center;
   }
 }

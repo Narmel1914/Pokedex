@@ -5,7 +5,7 @@ let allPokemeonImages = [];
 let listNames = [];
 
 let OFFSET_INDEX = 0;
-let LIMIT_LOADING = 3; // mininal Value 20
+let LIMIT_LOADING = 40; // mininal Value 20
 const NUMBER_OF_CALLS = 1;
 
 const typeColors = {
@@ -91,14 +91,13 @@ async function getTypeIcon(typeName) {
 
     const typeId = typeUrlMap[typeName];
 
-    // If the type isn’t in the map, we stop there
-    if (!typeId) return null;
+
 
     const url = `https://pokeapi.co/api/v2/type/${typeId}/`;
     let response = await fetch(url);
     let data = await response.json();
 
-    // We use ‘?.’ to avoid errors if the API cannot find the image
+
     iconUrl = data.sprites?.["generation-viii"]?.["sword-shield"]?.symbol_icon;
     //iconUrl = data.sprites.versions.symbol_icon;
     //console.log(`Icon URL for the type ${data.name}:`, iconUrl);

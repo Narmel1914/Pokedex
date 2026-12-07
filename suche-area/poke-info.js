@@ -165,3 +165,121 @@ function showTab(event, id, tabName) {
         renderChart(id);
     }
 }
+
+
+function renderDialogChart(ID) {
+    const canvas = document.getElementById("dialog-chart-" + ID);
+    if (!canvas) return;
+
+
+    const pokemon = allPokemeonImages[ID];
+    const chartData = getChartData(pokemon);
+
+
+    if (canvas.chart) {
+        canvas.chart.destroy();
+    }
+    // config chart bar
+    canvas.chart = new Chart(canvas, {
+        type: 'bar',
+        data: {
+            labels: chartData.labels,
+            datasets: [{
+                label: pokemon.name.toUpperCase(),
+                data: chartData.data,
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.2)',
+                    'rgba(255, 159, 64, 0.2)',
+                    'rgba(255, 205, 86, 0.2)',
+                    'rgba(75, 192, 192, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(153, 102, 255, 0.2)',
+                    'rgba(201, 203, 207, 0.2)'
+                ],
+
+                borderColor: [
+                    'rgb(255, 99, 132)',
+                    'rgb(255, 159, 64)',
+                    'rgb(255, 205, 86)',
+                    'rgb(75, 192, 192)',
+                    'rgb(54, 162, 235)',
+                    'rgb(153, 102, 255)',
+                    'rgb(201, 203, 207)'
+                ],
+                borderWidth: 1,
+                pointBackgroundColor: 'rgba(99, 144, 240, 1)'
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+
+                x: {
+                    beginAtZero: true,
+                    suggestedMax: 150,
+                    ticks: { display: false },
+                    grid: {
+                        display: false,
+
+                        drawBorder: false
+                    }
+                },
+
+                y: {
+                    ticks: {
+                        color: '#333',
+                        font: { weight: '900' }
+                    }
+                }
+            },
+            plugins: {
+                legend: { display: false },
+
+                datalabels: {
+                    anchor: 'start',
+                    align: 'right',
+                    offset: 5,
+                    color: '#000',
+                    font: {
+                        weight: 'bold',
+                        size: 12
+                    }
+                }
+            }
+        }
+    });
+
+}
+
+function showDialogTab(event, tabName, ID) {
+    event.preventDefault();
+    const dialog = document.getElementById("dialog");
+
+
+    const allContents = dialog.querySelectorAll(".tab-content");
+    for (let i = 0; i < allContents.length; i++) {
+        allContents[i].classList.remove("active");
+    }
+
+
+    const selectedContent = document.getElementById("dialog-" + tabName + "-content");
+    if (selectedContent) {
+        selectedContent.classList.add("active");
+    }
+
+
+    const allLinks = dialog.querySelectorAll(".tab-link");
+    for (let i = 0; i < allLinks.length; i++) {
+        allLinks[i].classList.remove("active");
+    }
+    event.target.classList.add("active");
+
+
+    if (tabName === "stats") {
+        setTimeout(() => {
+            renderDialogChart(ID);
+        }, 50);
+    }
+}

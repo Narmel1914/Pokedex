@@ -13,7 +13,7 @@ body {
 
 header {
   width: 100%;
-  height: 55px;
+  height: 128px;
   display: flex;
   align-items: center;
   background-color: #09212a;
@@ -99,7 +99,7 @@ button:not(:disabled) {
   background-color: #09212a;
 }
 
-img[id^="big_img-"] {
+img[id^="dialog-image-"] {
   width: 200px;
   height: 200px;
   object-fit: cover;
@@ -179,6 +179,7 @@ img[id^="big_img-"] {
   /*align-content: space-around;*/
   align-items: center;
   justify-items: center;
+
   border-top-right-radius: 30px;
   border-top-left-radius: 30px;
 }
@@ -189,7 +190,7 @@ img[id^="big_img-"] {
   border-bottom-left-radius: 30px;
 }
 .menu_poke {
-  width: 300px;
+  width: 100%;
   display: flex;
   border: 2px solid #09212a;
   background-color: #09212a;
@@ -253,7 +254,8 @@ img[id^="big_img-"] {
 [type="submit"]:not(:disabled),
 button:not(:disabled) {
   cursor: pointer;
-  color: white;
+  font-weight: 600;
+  /*  color: white;*/
 }
 .icon_bg_poke .poke-button {
   background-color: var(--poke-color);

@@ -5,13 +5,13 @@ function getSingleImagetemplate(obj, ID, bgColor, typeName, iconUrl) {
                 <div class="card_poke_top">
                     <div class="name_id_pokemon" >
                         <div id="id_pokemon-${ID}">#${obj.id}</div>
-                        <div id="name_pokemon-${ID}" >${obj.species.name}</div>
+                        <div id="name_pokemon-${ID}">${obj.species.name}</div>
                     </div>
 
                     <div class="carousel_single_pokemon" style="background-color:${bgColor}">
-                    
-                        <img id="big_img-${ID}" src="${obj.sprites.other.home.front_default}" alt="" tabindex=""  onclick="openPokemonDialog(${ID})">    
-                    
+                         <button id="prev-button" class="arrow arrow-left" onclick="changeDialogPokemon(${ID}, -1)">&#10094;</button>
+                            <img id="dialog-image-${ID}" src="${obj.sprites.other.home.front_default}" alt="" tabindex=""  onclick="openPokemonDialog(${ID})">    
+                         <button  id="next-button"class="arrow arrow-right" onclick="changeDialogPokemon(${ID}, 1)">&#10095;</button>
                     </div>
                     <div class="type-badge" style="background-color:: ${bgColor}">
                        <img src="${iconUrl}" alt="${typeName}" class="type-icon-img">

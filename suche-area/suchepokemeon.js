@@ -9,7 +9,7 @@ let filter;
 filterAndsShowsNames();
 function filterAndsShowsNames() {
 
-    const inputElement = document.getElementById("id_filter");
+    const inputElement = document.getElementById("search-input");
     const searchText = inputElement.value.trim().toLowerCase();
 
     if (searchText.length < 3) {

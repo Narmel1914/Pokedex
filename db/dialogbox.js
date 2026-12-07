@@ -1,0 +1,93 @@
+async function prepareDialogData(obj) {
+    const mainType = obj.types[0].type.name;
+    const bgColor = typeColors[mainType] || "#68A090";
+
+    let typesWithIcones = [];
+    for (let i = 0; i < obj.types.length; i++) {
+        const typeName = obj.types[i].type.name;
+
+        const iconUrl = await getTypeIcon(typeName);
+
+        typesWithIcones.push({
+            name: typeName,
+            icon: iconUrl
+        });
+    }
+    return {
+        id: obj.id,
+        name: obj.species.name,
+        image: obj.sprites.other.home.front_default,
+        bgColor: bgColor,
+        height: (obj.height / 10).toFixed(2) + " m",
+        weight: (obj.weight / 10).toFixed(2) + " kg",
+        abilities: obj.abilities.map(a => a.ability.name).join(", "),
+        types: typesWithIcones
+    };
+}
+
+
+
+async function openPokemonDialog(ID) {
+
+    const dialog = document.getElementById("dialog");
+    if (!dialog) {
+        console.error("Error!");
+        return;
+    }
+
+    const obj = allPokemeonImages[ID];
+    const data = await prepareDialogData(obj);
+    const htmlContent = getDialogTemplate(data, ID);
+    dialog.innerHTML = htmlContent;
+    dialog.showModal();
+}
+
+
+
+function closePokemonDialog() {
+    document.getElementById("dialog").close();
+}
+
+function showDialogTab(event, tabName, ID) {
+
+    event.preventDefault();
+
+
+    const dialog = document.getElementById("dialog");
+
+
+    const allContents = dialog.querySelectorAll(".tab-content");
+    for (let i = 0; i < allContents.length; i++) {
+        allContents[i].classList.remove("active");
+    }
+
+
+    const selectedContent = document.getElementById("dialog-" + tabName + "-content");
+    if (selectedContent) {
+        selectedContent.classList.add("active");
+    }
+
+
+    const allLinks = dialog.querySelectorAll(".tab-link");
+    for (let i = 0; i < allLinks.length; i++) {
+        allLinks[i].classList.remove("active");
+    }
+    event.target.classList.add("active");
+    if (tabName === "stats") {
+        setTimeout(() => {
+            renderDialogChart(ID);
+        }, 50);
+    }
+}
+
+
+function changeDialogPokemon(currentID, direction) {
+
+    const newID = currentID + direction;
+
+    if (newID >= 0 && newID < allPokemeonImages.length) {
+        openPokemonDialog(newID);
+    } else {
+        console.log("Success");
+    }
+}
