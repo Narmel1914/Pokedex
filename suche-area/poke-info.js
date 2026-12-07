@@ -30,31 +30,7 @@ function getInfoAbility(obj) {
 
 }
 
-function showTab(event, id, tabName) {
-    //  Prevents the page from jumping to the top 
-    event.preventDefault();
 
-    // You retrieve the card of the Pokémon in question
-    const card = document.getElementById("pokemon_wrapper_" + id);
-
-    //Hide ALL the content
-    const allContents = card.querySelectorAll(".tab-content");
-    for (let i = 0; i < allContents.length; i++) {
-        allContents[i].style.display = "none";
-    }
-    // 4. Display ONLY the requested content
-    const selectedContent = document.getElementById(tabName + "-content-" + id);
-    if (selectedContent) {
-        selectedContent.style.display = "flex";
-    }
-
-    // We change the colour of the link
-    const allLinks = card.querySelectorAll(".tab-link");
-    for (let i = 0; i < allLinks.length; i++) {
-        allLinks[i].classList.remove("active");
-    }
-    event.target.classList.add("active");
-}
 
 function getChartData(obj) {
     let labels = [];
@@ -114,20 +90,41 @@ function renderChart(ID) {
             }]
         },
         options: {
+            indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
             scales: {
-                r: {
-                    suggestedMin: 0,
+
+                x: {
+                    beginAtZero: true,
                     suggestedMax: 150,
+                    ticks: { display: false },
+                    grid: {
+                        display: false,
+
+                        drawBorder: false
+                    }
+                },
+
+                y: {
                     ticks: {
-                        display: false
+                        color: '#333',
+                        font: { weight: '900' }
                     }
                 }
             },
             plugins: {
-                legend: {
-                    display: false
+                legend: { display: false },
+
+                datalabels: {
+                    anchor: 'start',
+                    align: 'right',
+                    offset: 5,
+                    color: '#000',
+                    font: {
+                        weight: 'bold',
+                        size: 12
+                    }
                 }
             }
         }
@@ -137,20 +134,27 @@ function renderChart(ID) {
 
 
 function showTab(event, id, tabName) {
+
+    //  Prevents the page from jumping to the top 
     event.preventDefault();
+
+    // You retrieve the card of the Pokémon in question
     const card = document.getElementById("pokemon_wrapper_" + id);
 
-
+    //Hide ALL the content
     const allContents = card.querySelectorAll(".tab-content");
     for (let i = 0; i < allContents.length; i++) {
         allContents[i].classList.remove("active");
     }
 
+
+    // 4. Display ONLY the requested content
     const selectedContent = document.getElementById(tabName + "-content-" + id);
     if (selectedContent) {
         selectedContent.classList.add("active");
     }
 
+    // We change the colour of the link
     const allLinks = card.querySelectorAll(".tab-link");
     for (let i = 0; i < allLinks.length; i++) {
         allLinks[i].classList.remove("active");

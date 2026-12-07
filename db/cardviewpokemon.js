@@ -10,7 +10,7 @@ function getSingleImagetemplate(obj, ID, bgColor, typeName, iconUrl) {
 
                     <div class="carousel_single_pokemon" style="background-color:${bgColor}">
                     
-                        <img id="big_img-${ID}" src="${obj.sprites.other.home.front_default}" alt="" tabindex="">    
+                        <img id="big_img-${ID}" src="${obj.sprites.other.home.front_default}" alt="" tabindex=""  onclick="openPokemonDialog(${ID})">    
                     
                     </div>
                     <div class="type-badge" style="background-color:: ${bgColor}">
@@ -53,7 +53,7 @@ function getSingleImagetemplate(obj, ID, bgColor, typeName, iconUrl) {
 
                         <div id="stats-content-${ID}" class="tab-content">
 
-                            <div class="chart-container"">
+                            <div class="chart-container">
                                     <canvas id="chart-${ID}"></canvas>
                             </div>
                               

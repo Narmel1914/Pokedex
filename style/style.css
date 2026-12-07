@@ -213,6 +213,7 @@ img[id^="big_img-"] {
   width: 40px;
   height: 40px;
   display: flex;
+  cursor: pointer;
 }
 .overview_poke {
   display: flex;

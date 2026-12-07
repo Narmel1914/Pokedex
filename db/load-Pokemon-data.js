@@ -1,8 +1,11 @@
+// Plugin for graphi display
+
+Chart.register(ChartDataLabels);
 let allPokemeonImages = [];
 let listNames = [];
 
 let OFFSET_INDEX = 0;
-let LIMIT_LOADING = 1; // mininal Value 20
+let LIMIT_LOADING = 3; // mininal Value 20
 const NUMBER_OF_CALLS = 1;
 
 const typeColors = {
