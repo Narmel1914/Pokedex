@@ -15,6 +15,7 @@ function getSingleImagetemplate(obj, ID, bgColor, typeName, iconUrl) {
                     </div>
                     <div class="type-badge" style="background-color:: ${bgColor}">
                        <img src="${iconUrl}" alt="${typeName}" class="type-icon-img">
+                   
                     </div>
 
                 </div>
@@ -22,10 +23,10 @@ function getSingleImagetemplate(obj, ID, bgColor, typeName, iconUrl) {
                 <div class="card_poke_bottom">
                     <div class="poke_menu_info">
                         <div class="menu_poke" id="id_menu_${ID}">
-                            <a href="#About" id="about-${ID}" class="tab-link active" onclick="showTab(event, ${ID}, 'about')">About</a>
-                            <a href="#Base Stats" id="stats-${ID}" class="tab-link" onclick="showTab(event, ${ID}, 'stats')">Base Stats</a>
-                            <a href="#Gender" id="gender-${ID}" class="tab-link" onclick="showTab(event, ${ID}, 'gender')">Gender</a>
-                            <a href="#Shiny" id="shiny-${ID}" class="tab-link" onclick="showTab(event, ${ID}, 'shiny')">Shiny</a>
+                            <a href="#" id="about-${ID}" class="tab-link active" onclick="showTab(event, ${ID}, 'about')">About</a>
+                            <a href="#" id="stats-${ID}" class="tab-link" onclick="showTab(event, ${ID}, 'stats')">Base Stats</a>
+                            <a href="#" id="gender-${ID}" class="tab-link" onclick="showTab(event, ${ID}, 'gender')">Gender</a>
+                            <a href="#" id="shiny-${ID}" class="tab-link" onclick="showTab(event, ${ID}, 'shiny')">Shiny</a>
                         </div>
                         <div class="tab-content" id="about-content-${ID}">
                             <table class="about-table-poke">
@@ -50,8 +51,12 @@ function getSingleImagetemplate(obj, ID, bgColor, typeName, iconUrl) {
                             </table> 
                         </div>
 
-                        <div id="stats-content-${ID}" class="tab-content" style="display: none;">
-                            <p>The statistics will appear here...</p>
+                        <div id="stats-content-${ID}" class="tab-content">
+
+                            <div class="chart-container"">
+                                    <canvas id="chart-${ID}"></canvas>
+                            </div>
+                              
                         </div>
 
                         <div id="gender-content-${ID}" class="tab-content" style="display: none;">

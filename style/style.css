@@ -34,6 +34,7 @@ h1 {
 }
 .logo_und_titel {
   width: 215px;
+  height: 55px;
   background-color: #09212a;
   display: flex;
   flex-direction: row;
@@ -175,7 +176,7 @@ img[id^="big_img-"] {
 
   display: flex;
   flex-direction: column;
-  align-content: space-around;
+  /*align-content: space-around;*/
   align-items: center;
   justify-items: center;
   border-top-right-radius: 30px;
@@ -229,7 +230,7 @@ img[id^="big_img-"] {
   flex-direction: column;
 
   justify-content: space-between;
-  border: 3px solid red;
+  border: 3px solid #06171e;
   border-radius: 30px;
   overflow-y: auto;
 }
@@ -279,4 +280,10 @@ button:not(:disabled) {
   align-items: center;
   justify-content: center;
   gap: 10px;
+}
+.chart-container {
+  position: relative;
+  height: 250px;
+  width: 100%;
+  display: flex;
 }

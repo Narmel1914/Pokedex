@@ -34,6 +34,8 @@ const typeUrlMap = {
 
 function init() {
     loadAllPokemon();
+    filterAndsShowsNames();
+
 }
 async function listPokemon() {
 
@@ -95,6 +97,7 @@ async function getTypeIcon(typeName) {
 
     // We use ‘?.’ to avoid errors if the API cannot find the image
     iconUrl = data.sprites?.["generation-viii"]?.["sword-shield"]?.symbol_icon;
+    //iconUrl = data.sprites.versions.symbol_icon;
     //console.log(`Icon URL for the type ${data.name}:`, iconUrl);
     return iconUrl;
 }
@@ -124,6 +127,6 @@ function listNamePokemon(ID) {
 
     const singleNameRef = namePokeRef.textContent;
     listNames.push(singleNameRef);
-    console.table(listNames);
+    //console.table(listNames);
 
 }

@@ -1,16 +1,22 @@
 .header-content {
+  height: 55px;
   display: flex;
   flex-direction: row;
-  align-content: space-between;
   justify-content: space-between;
-  gap: 10px;
+  align-content: space-between;
+  gap: 20px;
 }
+
 .downnav {
   overflow: hidden;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  padding: 20px 0;
+  gap: 100px;
+  box-sizing: border-box;
 }
 .downnav a.active {
   background-color: #09212a;
@@ -18,11 +24,40 @@
 }
 .downnav input[type="text"] {
   display: flex;
-  float: right;
+  float: left;
   padding: 6px;
   border: none;
-  margin-top: 8px;
   margin-right: 16px;
   font-size: 17px;
   width: 100%;
+}
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  min-width: 250px;
+}
+.loop_icon {
+  position: absolute;
+  right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.search-icon {
+  color: #6c757d;
+  font-size: 16px;
+}
+.input_area {
+  width: 100%;
+}
+.search-input {
+  width: 100%;
+  padding-right: 40px; /* Space for the icon */
+  padding-left: 15px;
+  border-radius: 20px;
+  box-sizing: border-box;
 }

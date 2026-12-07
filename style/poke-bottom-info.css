@@ -13,6 +13,7 @@ a {
   font-family: "Palanquin", sans-serif;
   font-size: 20px;
   font-weight: 300;
+  display: none;
 }
 table {
   border-collapse: collapse;
@@ -36,4 +37,5 @@ tr {
   font-weight: bold;
   color: white;
   border-bottom: 2px solid #6390f0;
+  display: flex;
 }

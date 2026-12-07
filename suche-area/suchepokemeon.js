@@ -1,27 +1,39 @@
 let allNames = listNames; // soucrce where we are will filter
 let currentNames = []; // Actual value
 
-function init() {
-    currentNames = allNames;
-    renderNames
+
+//  filter function
+
+let filter;
+
+filterAndsShowsNames();
+function filterAndsShowsNames() {
+
+    const inputElement = document.getElementById("id_filter");
+    const searchText = inputElement.value.trim().toLowerCase();
+
+    if (searchText.length < 3) {
+        currentNames = allNames;
+        //console.log("Fewer than 3 characters - sdisplay all");
+        return;
+    }
+    currentNames = allNames.filter(allNames => {
+
+        return allNames.toLowerCase().includes(searchText);
+    });
+
+    console.log("currentNames", currentNames);
+    //inputElement.value = "";
 }
 
-function renderNames() {
-    for (let i = 0; i < allNames.length; i++) {
-        document.getElementById('list').innweHTML += `${allNames[i]}`;
+/*
+filterWord();
+function filterWord() {
+    let searchText;
+    for (let i = 0; i < listNames.length; i++) {
+        searchText = listNames[i].toLowerCase().slice(0, 3);
+        console.log("searchtext", searchText);
 
     }
-}
-//  filter function
-function filterAndsShowsNames(filterWord) {
-    let filter;
-
-    let first3Words = document.getElementById('id_filter' + ID);
-    filter = first3Words.value.trim();
-
-    const filterWord = filter.length;
-
-
-    currentNames = allNames.filter(name => name.includes(filterWord));
-    renderNames();
-}
+    return searchText;
+} */
