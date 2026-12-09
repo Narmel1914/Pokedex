@@ -76,25 +76,35 @@ An interactive web application that allows you to browse, search, and discover P
 Here is how the code is organized:
 
 ```
-Pokedex/
+📁 Pokedex/
 │
-├── index.html # The main HTML page
+├── 📁 assets/                    # Contains images, icons, and logos
 │
-├── script/ # JavaScript files (Logic)
-│ ├── load-Pokemon-data.js # Handles API calls and card rendering
-│ ├── cardviewpokemon.js # Contains the HTML template for the cards
-│ ├── dialogbox.js # Popup logic (open, close, tabs, navigation)
-│ ├── dialogboxtemplate.js # HTML template for the popup
-│ ├── poke-info.js # Utility functions (height/weight formatting, charts)
-│ └── suchepokemeon.js # Search bar logic
+├── 📁 fetchDataFromApi/          # API data fetching logic
+│   ├── 📄 cardViewPokemon.js     # Function that generates the HTML for the Pokémon cards
+│   └── 📄 loadPokemonData.js     # Fetch requests and API data loading
 │
-├── style/ # CSS files (Design)
-│ ├── style.css # Global styles (header, body, cards)
-│ ├── dialogbox.css # Styles specific to the popup
-│ ├── search-area.css # Search bar styles
-│ ├── responsive.css # Media queries for phones and tablets
+├── 📁 script/                    # Main scripts and popup management
+│   ├── 📁 dialogScript/          # Dedicated folder for the dialog box
+│   │   └── 📄 dialogBoxTemplate.js # HTML template for the popup (About, Stats, etc.)
+│   ├── 📄 index.html             # The main page of the website
+│   └── 📄 script.js              # Initialization script and general functions
 │
-└── assets/ # Images, icons, and logos
+├── 📁 style/                     # All CSS files
+│   ├── 📁 dialogCss/             # Popup-specific styles
+│   │   └── 📄 dialogbox.css
+│   ├── 📁 InfoPoke/              # Styles for charts and info tables
+│   ├── 📁 responsiveDesign/      # Media queries for phones and tablets
+│   │   └── 📄 responsive.css
+│   ├── 📄 searchInput.css        # Search bar styles
+│   └── 📄 style.css              # Global styles (Header, Body, Cards)
+│
+├── 📁 suche-area/                # Search area folder
+│   ├── 📄 poke-info.js           # Utility functions (stats, height, weight formatting)
+│   └── 📄 suchepokemeon.js       # Search bar filtering logic
+│
+├── 📄 .gitignore                 # Files ignored by Git
+└── 📄 readme.md                  # Project documentation
 ```
 
 ## Troubleshooting
