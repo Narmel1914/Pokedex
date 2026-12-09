@@ -20,7 +20,7 @@
     <link
       rel="icon"
       type="Icons/Group.png"
-      href="..//assets/icons/pokeapi_256.zHW4xVPG.png"
+      href="https://storage.googleapis.com/project_screenshots/Pokedex/Property_1Pokedex.svg"
     />
     <title>Pokedex</title>
   </head>
@@ -31,7 +31,8 @@
         <div class="logo_und_titel">
           <div class="logo">
             <img
-              src="../assets/icons/pokeapi_256.zHW4xVPG.png"
+              class="logo-poke"
+              src="https://storage.googleapis.com/project_screenshots/Pokedex/Property_1Pokedex.svg"
               alt="Pokedex-logo"
             />
           </div>
@@ -70,7 +71,8 @@
         <span class="sr-only">Loading...</span>
       </div>
       <section class="overview_poke">
-        <div class="get_more_data">
+        <!-- overlay-pokemon-name  pokemon_view_top -->
+        <div class="overlay-pokemon-name">
           <div id="pokemon_view_top" class="poke_view_top"></div>
         </div>
         <div class="download_from_api">
@@ -78,6 +80,7 @@
             type="button"
             class="btn-more-data"
             id="load-more-button"
+            aria-label="load-more-button"
             onclick="loadAllPokemon()"
           >
             Getting-more-data
@@ -104,7 +107,7 @@
       </div>
     </footer>
   </body>
-
+  <div></div>
   <link rel="stylesheet" href="../style/style.css" />
   <link rel="stylesheet" href="../style/responsive.css" />
   <link rel="stylesheet" href="../style/scrollabar.css" />

@@ -74,7 +74,7 @@ dialog::backdrop {
 }
 
 .menu_poke {
-  display: flex;
+  display: flex; /* hidden display* need to fix diplay: none*/
   background-color: #fff;
   justify-content: space-between;
   border: none;
@@ -112,6 +112,8 @@ dialog::backdrop {
 }
 
 .modal-stats-table td {
+  font-family: "Palanquin", sans-serif;
+  font-size: 16px;
   text-align: right;
   font-weight: bold;
   color: #333;
@@ -161,7 +163,7 @@ dialog::backdrop {
 }
 
 .tab-content.active {
-  display: flex;
+  display: block;
 }
 
 #dialog-stats-content {
@@ -218,14 +220,59 @@ dialog::backdrop {
   color: #333;
 }
 
-@media (max-width: 600px) {
-  dialog {
-    width: 95%;
-    max-height: 90vh;
-    overflow-y: auto;
-  }
-  .dialog-image {
-    width: 120px;
-    height: 120px;
-  }
+#dialog-evolution-content {
+  text-align: center;
+  padding: 20px;
+}
+
+.evolution-text {
+  font-family: "Palanquin", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #333;
+  text-transform: capitalize;
+  line-height: 1.5;
+  text-wrap: wrap;
+}
+
+#dialog-shiny-content {
+  text-align: center;
+  padding: 20px;
+}
+
+.shiny-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.shiny-image-container .dialog-image {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  position: relative;
+  top: -50px;
+  left: 0;
+  right: 0;
+}
+
+.type-names-top-left {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  gap: 5px;
+  z-index: 20;
+  transform: translateY(-30px);
+}
+
+.type-name-badge {
+  color: white;
+  font-size: 12px;
+  font-weight: 400;
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-transform: capitalize;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }

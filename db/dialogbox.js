@@ -1,3 +1,4 @@
+
 async function prepareDialogData(obj) {
     const mainType = obj.types[0].type.name;
     const bgColor = typeColors[mainType] || "#68A090";
@@ -13,15 +14,40 @@ async function prepareDialogData(obj) {
             icon: iconUrl
         });
     }
+    const speciesResponse = await fetch(obj.species.url);
+    const speciesData = await speciesResponse.json();
+
+    // data Evolution load
+    const evolutionResponse = await fetch(speciesData.evolution_chain.url);
+    const evolutionData = await evolutionResponse.json();
+
+    let evolutionNames = [];
+    let currentChain = evolutionData.chain;
+
+    while (currentChain) {
+        evolutionNames.push(currentChain.species.name);
+
+        if (currentChain.evolves_to.length > 0) {
+            currentChain = currentChain.evolves_to[0];
+        } else {
+            currentChain = null;
+        }
+    }
+    // image shiny load
+    const shinyImage = obj.sprites.other.home.front_shiny;
+
     return {
         id: obj.id,
         name: obj.species.name,
         image: obj.sprites.other.home.front_default,
+        shinyImage: shinyImage,
         bgColor: bgColor,
         height: (obj.height / 10).toFixed(2) + " m",
         weight: (obj.weight / 10).toFixed(2) + " kg",
         abilities: obj.abilities.map(a => a.ability.name).join(", "),
-        types: typesWithIcones
+        types: typesWithIcones,
+        evolutions: evolutionNames,
+
     };
 }
 

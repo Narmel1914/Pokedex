@@ -253,6 +253,7 @@ function renderDialogChart(ID) {
 
 }
 
+/*
 function showDialogTab(event, tabName, ID) {
     event.preventDefault();
     const dialog = document.getElementById("dialog");
@@ -282,4 +283,4 @@ function showDialogTab(event, tabName, ID) {
             renderDialogChart(ID);
         }, 50);
     }
-}
+} */

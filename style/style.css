@@ -13,7 +13,7 @@ body {
 
 header {
   width: 100%;
-  height: 128px;
+  height: 55px;
   display: flex;
   align-items: center;
   background-color: #09212a;
@@ -52,6 +52,10 @@ h1 {
 }
 .logo > img {
   width: 80px;
+}
+.logo-poke {
+  max-width: 38px;
+  max-height: 38px;
 }
 #loading-poke {
   display: flex;
@@ -176,7 +180,7 @@ img[id^="dialog-image-"] {
 
   display: flex;
   flex-direction: column;
-  /*align-content: space-around;*/
+
   align-items: center;
   justify-items: center;
 
@@ -224,13 +228,12 @@ img[id^="dialog-image-"] {
   align-self: center;
   gap: 10px;
 }
-.get_more_data {
+.overlay-pokemon-name {
   max-width: 1440px;
   width: 100%;
   height: 75vh;
   display: flex;
   flex-direction: column;
-
   justify-content: space-between;
   border: 3px solid #06171e;
   border-radius: 30px;

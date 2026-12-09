@@ -9,6 +9,10 @@
 }
 
 @media screen and (max-width: 1440px) {
+  header {
+    padding: 0px max(120px, calc(50% - 720px));
+  }
+
   .content_header {
     display: flex;
     justify-content: center;
@@ -16,8 +20,145 @@
   }
   .header-content {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: space-between;
+  }
+  .shiny-image-container {
+    position: relative;
+    top: -50px;
+    display: flex;
+  }
+  .downnav input[type="text"] {
+    display: flex;
+    float: left;
+    padding: 1px;
+    border: none;
+    margin-right: 16px;
+    font-size: 16px;
+    width: 100%;
+    max-width: 200px;
+  }
+  .input_area {
+    max-width: 200px;
+    width: 50%;
+  }
+  .search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 180px;
+    max-width: 200px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  header {
+    width: 100%;
+    padding: 0px max(16px, calc(50% - 720px)) 8px;
+  }
+
+  dialog {
+    width: 85%;
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+  .dialog-image {
+    width: 120px;
+    height: 120px;
+  }
+  .header-content {
+    max-width: 300px;
+    width: 100%;
+    height: 55px;
+    display: flex;
+    flex-direction: row;
+    gap: 1px;
+  }
+  .downnav {
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    max-width: 150px;
+    width: 100%;
+    padding: 20px 0;
+    gap: 1px;
+    box-sizing: border-box;
+  }
+  .downnav input[type="text"] {
+    margin-right: 1px;
+    font-size: 10px;
+    width: 100%;
+    max-width: 100px;
+    width: 100%;
+    display: flex;
+    float: right;
+  }
+  .search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 180px;
+    /*max-width: 200px;
+    min-width: 120px;*/
+  }
+  .input_area {
+    max-width: 150px;
+    width: 50%;
+  }
+  .search-icon {
+    color: #080808;
+    font-size: 16px;
+    transform: translateX(-100px);
+  }
+  .logo_titel > h3 {
+    font-size: 24px;
+  }
+  .shiny-image-container {
+    position: relative;
+    top: -50px;
+    display: flex;
+  }
+  .logo-poke {
+    max-width: 24px;
+    max-height: 24px;
+  }
+  .overview_poke {
+    max-width: 250px;
+    width: 100%;
+  }
+  .carousel_single_pokemon {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin: 0px 0px;
+  }
+  .card_poke_top {
+    display: flex;
+    width: 250px;
+    height: 250px;
+  }
+  .menu_poke {
+    max-width: 270px;
+    width: 100%;
+  }
+  img[id^="dialog-image-"] {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+  }
+  .chart-container {
+    width: 280px;
+  }
+  .overlay-pokemon-name {
+    max-width: 350px;
+    width: 100%;
+  }
+  .card_poke_bottom {
+    max-width: 300px;
+    width: 100%;
+    height: 279px;
   }
 }
 
@@ -28,10 +169,11 @@
     align-items: center;
   }
   header {
-    padding: 0px max(64spx, calc(50% - 720px));
+    padding: 0px max(16px, calc(50% - 720px));
     width: 100%;
     display: flex;
   }
+
   .logo_und_titel {
     justify-content: center;
   }
@@ -55,9 +197,53 @@
     max-width: 300px;
     overflow-y: hidden;
   }
+
   .menu_poke {
     display: flex;
     justify-content: center;
     align-content: center;
+    max-width: 250px;
+    width: 100%;
+    gap: 1px;
+    box-sizing: border-box;
+  }
+  .poke_menu_info {
+    max-width: 280px;
+    width: 100%;
+  }
+  .tab-link.active {
+    font-size: 12px;
+  }
+  .carousel_single_pokemon {
+    max-width: 200px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin: 1px 2px;
+    border-radius: 15px;
+    position: relative;
+  }
+  .overview_poke {
+    max-width: 260px;
+    width: 100%;
+  }
+  .card_poke_bottom {
+    max-width: 240px;
+    width: 100%;
+    height: 279px;
+    float: left;
+    transform: translateX(-5px);
+  }
+  .card_poke_top {
+    display: flex;
+    width: 220px;
+    height: 220px;
+  }
+}
+  img[id^="dialog-image-"] {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
   }
 }

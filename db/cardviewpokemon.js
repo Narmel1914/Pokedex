@@ -13,7 +13,7 @@ function getSingleImagetemplate(obj, ID, bgColor, typeName, iconUrl) {
                             <img id="dialog-image-${ID}" src="${obj.sprites.other.home.front_default}" alt="" tabindex=""  onclick="openPokemonDialog(${ID})">    
                          <button  id="next-button"class="arrow arrow-right" onclick="changeDialogPokemon(${ID}, 1)">&#10095;</button>
                     </div>
-                    <div class="type-badge" style="background-color:: ${bgColor}">
+                    <div class="type-badge" style="background-color: ${bgColor}">
                        <img src="${iconUrl}" alt="${typeName}" class="type-icon-img">
                    
                     </div>
@@ -25,7 +25,7 @@ function getSingleImagetemplate(obj, ID, bgColor, typeName, iconUrl) {
                         <div class="menu_poke" id="id_menu_${ID}">
                             <a href="#" id="about-${ID}" class="tab-link active" onclick="showTab(event, ${ID}, 'about')">About</a>
                             <a href="#" id="stats-${ID}" class="tab-link" onclick="showTab(event, ${ID}, 'stats')">Base Stats</a>
-                            <a href="#" id="gender-${ID}" class="tab-link" onclick="showTab(event, ${ID}, 'gender')">Gender</a>
+                           <a href="#" class="tab-link" onclick="showDialogTab(event, 'evolution', ${ID})">Evolution</a>
                             <a href="#" id="shiny-${ID}" class="tab-link" onclick="showTab(event, ${ID}, 'shiny')">Shiny</a>
                         </div>
                         <div class="tab-content" id="about-content-${ID}">
@@ -58,14 +58,14 @@ function getSingleImagetemplate(obj, ID, bgColor, typeName, iconUrl) {
                             </div>
                               
                         </div>
-
-                        <div id="gender-content-${ID}" class="tab-content" style="display: none;">
-                            <p>The genre goes here...</p>
+                          <!-- 
+                        <div id="dialog-evolution-content" class="tab-content">
+                            <h5> Evolution </h5>
                         </div>
 
-                        <div id="shiny-content-${ID}" class="tab-content" style="display: none;">
+                        <div id="shiny-content-${ID}" class="tab-content">
                             <p>The Shiny image goes here.</p>
-                        </div>
+                        </div> -->
 
                     </div>
 
@@ -79,9 +79,3 @@ function getSingleImagetemplate(obj, ID, bgColor, typeName, iconUrl) {
 }
 
 
-/* <button class="arrow arrow-left" id="prev-${ID}">&#10094;</button>
-<button class="arrow arrow-right" id="next-${ID}">&#10095;</button>
-allPokemeonImages[0].types[0].type.name
-allPokemeonImages[0].types[0].type.url
-obj.abilities[0].ability.name
-*/

@@ -7,33 +7,58 @@ let currentNames = []; // Actual value
 let filter;
 
 filterAndsShowsNames();
+
 function filterAndsShowsNames() {
 
     const inputElement = document.getElementById("search-input");
     const searchText = inputElement.value.trim().toLowerCase();
 
+    const container = document.getElementById("pokemon_view_top");
     if (searchText.length < 3) {
-        currentNames = allNames;
-        //console.log("Fewer than 3 characters - sdisplay all");
+        container.innerHTML = "";
+        for (let i = 0; i < allPokemeonImages.length; i++) {
+            const pokemon = allPokemeonImages[i];
+            const typeName = pokemon.types[0].type.name;
+            const iconUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/sword-shield/symbols/${typeName}.png`;
+            displayOfListPokemon(i, typeName, iconUrl);
+        }
         return;
     }
-    currentNames = allNames.filter(allNames => {
 
-        return allNames.toLowerCase().includes(searchText);
-    });
+    container.innerHTML = "<p> Please Wait the process.</p>";
 
-    console.log("currentNames", currentNames);
-    //inputElement.value = "";
+
+    const results = allPokemonNamesList.filter(p => p.name.includes(searchText));
+
+    container.innerHTML = "";
+
+
+    const limitResults = results.slice(0, 20);
+
+
+    for (let i = 0; i < limitResults.length; i++) {
+        const match = limitResults[i];
+
+
+        let index = allPokemeonImages.findIndex(p => p.name === match.name);
+
+
+        if (index === -1) {
+            const response = fetch(match.url);
+            const data = response.json();
+
+
+            index = allPokemeonImages.length;
+            allPokemeonImages.push(data);
+        }
+
+
+        const pokemon = allPokemeonImages[index];
+        const typeName = pokemon.types[0].type.name;
+        const iconUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/sword-shield/symbols/${typeName}.png`;
+
+        displayOfListPokemon(index, typeName, iconUrl);
+    }
+
 }
 
-/*
-filterWord();
-function filterWord() {
-    let searchText;
-    for (let i = 0; i < listNames.length; i++) {
-        searchText = listNames[i].toLowerCase().slice(0, 3);
-        console.log("searchtext", searchText);
-
-    }
-    return searchText;
-} */

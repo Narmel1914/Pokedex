@@ -1,11 +1,14 @@
 // Plugin for graphi display
 
 Chart.register(ChartDataLabels);
+
 let allPokemeonImages = [];
+let allPokemonNamesList = [];
+let allDataResovlved = [];
 let listNames = [];
 
 let OFFSET_INDEX = 0;
-let LIMIT_LOADING = 40; // mininal Value 20
+let LIMIT_LOADING = 20; // 10000;
 const NUMBER_OF_CALLS = 1;
 
 const typeColors = {
@@ -42,30 +45,36 @@ function init() {
 }
 async function listPokemon() {
 
+    //const url = `https://pokeapi.co/api/v2/pokemon/?limit=${LIMIT_LOADING}&offset=${OFFSET_INDEX}`;
     const url = `https://pokeapi.co/api/v2/pokemon/?limit=${LIMIT_LOADING}&offset=${OFFSET_INDEX}`;
 
     showLoadingSpinner();
     try {
         await new Promise(r => setTimeout(r, 1500));
         const response = await fetch(url);
-        let liste = await response.json();
-        for (let i = 0; i < liste.results.length; i += 1) {
-            const pokemon = liste.results[i];
-            const reponseDetail = await fetch(pokemon.url);
-            const data = await reponseDetail.json();
+        let data = await response.json();
+        allPokemonNamesList = data.results;
+        //console.log("allPokemonNamesList", allPokemonNamesList);
 
+        let allDataImage = data.results.map(callbackFunction);
+        //console.log("allDataImage  ", allDataImage);
+        allDataResovlved = await Promise.all(allDataImage);
+        //console.log(" allDataResovlved ", allDataResovlved);
 
-            const typeName = data.types[0].type.name;
+        //console.log("check ", allPokemonNamesList.length);
+
+        for (let i = 0; i < allDataResovlved.length; i++) {
+            const pokemonData = allDataResovlved[i];
+            const typeName = pokemonData.types[0].type.name;
             const iconUrl = await getTypeIcon(typeName);
 
+
             const index = allPokemeonImages.length;
-            allPokemeonImages.push(data);
-            //console.log("Data: ", data);
+            allPokemeonImages.push(pokemonData);
+
 
             displayOfListPokemon(index, typeName, iconUrl);
             listNamePokemon(index);
-
-
         }
 
         OFFSET_INDEX += LIMIT_LOADING;
@@ -77,6 +86,13 @@ async function listPokemon() {
     }
 
 }
+
+async function callbackFunction(singlePokedata) {
+    let reponse = await fetch(singlePokedata.url);
+    return await reponse.json();
+}
+
+
 //displayOfListPokemon();
 function displayOfListPokemon(ID, typeName, iconUrl) {
     const pokemon = allPokemeonImages[ID];
@@ -90,16 +106,11 @@ function displayOfListPokemon(ID, typeName, iconUrl) {
 async function getTypeIcon(typeName) {
 
     const typeId = typeUrlMap[typeName];
-
-
-
     const url = `https://pokeapi.co/api/v2/type/${typeId}/`;
     let response = await fetch(url);
     let data = await response.json();
-
-
     iconUrl = data.sprites?.["generation-viii"]?.["sword-shield"]?.symbol_icon;
-    //iconUrl = data.sprites.versions.symbol_icon;
+
     //console.log(`Icon URL for the type ${data.name}:`, iconUrl);
     return iconUrl;
 }
@@ -132,3 +143,5 @@ function listNamePokemon(ID) {
     //console.table(listNames);
 
 }
+
+
