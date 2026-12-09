@@ -75,6 +75,7 @@ An interactive web application that allows you to browse, search, and discover P
 
 Here is how the code is organized:
 
+```
 Pokedex/
 │
 ├── index.html # The main HTML page
@@ -94,6 +95,7 @@ Pokedex/
 │ ├── responsive.css # Media queries for phones and tablets
 │
 └── assets/ # Images, icons, and logos
+```
 
 ## Troubleshooting
 
