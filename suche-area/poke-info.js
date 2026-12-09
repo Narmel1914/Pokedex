@@ -167,6 +167,7 @@ function showTab(event, id, tabName) {
 }
 
 
+
 function renderDialogChart(ID) {
     const canvas = document.getElementById("dialog-chart-" + ID);
     if (!canvas) return;

@@ -62,9 +62,9 @@ function getDialogTemplate(data, ID) {
                 </div>
 
             <div id="dialog-shiny-content" class="tab-content">
-                    <h5> Shiny Form </h5>
-                    <div class="shiny-image-container">
-                    <img src="${data.shinyImage}" alt="${data.name} shiny" class="dialog-image">
+                <h5> Shiny Form </h5>
+                <div class="shiny-image-container">
+                <img src="${data.shinyImage}" alt="${data.name} shiny" class="dialog-image">
             </div>
             </div>
         </div>

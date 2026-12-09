@@ -119,10 +119,12 @@ function showLoadingSpinner() {
     mainRef.style.display = 'flex';
 }
 
+
 function disableLoadingSpinner() {
     let mainRef = document.getElementById('loading-poke')
     mainRef.style.display = 'none';
 }
+
 
 
 async function loadAllPokemon() {
@@ -143,6 +145,7 @@ async function loadAllPokemon() {
         if (btn) btn.disabled = false;
     }
 }
+
 
 function listNamePokemon(ID) {
 

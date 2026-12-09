@@ -19,7 +19,7 @@ header {
   background-color: #09212a;
 }
 
-main {
+#content {
   background-color: #06171e;
   height: calc(100vh - 146px);
   width: 100%;
@@ -28,6 +28,7 @@ main {
   align-self: center;
   justify-self: center;
   gap: 30px;
+  padding: 0 20px;
 }
 h1 {
   color: white;
@@ -80,7 +81,8 @@ h1 {
   position: relative;
 }
 .carousel_single_pokemon {
-  /*width: 100%;*/
+  width: 100%;
+  max-width: 320px;
   display: flex;
   flex-direction: row;
   align-self: center;
@@ -98,6 +100,7 @@ button:not(:disabled) {
   cursor: pointer;
   border: none;
   color: #06171e;
+  transform: translateX(-10px);
 }
 #name_pokemon- {
   background-color: #09212a;
@@ -163,7 +166,7 @@ img[id^="dialog-image-"] {
 }
 
 .pokemon_wrapper_cards {
-  width: 320px;
+  width: 100%;
   height: auto;
   display: flex;
   flex-direction: column;
