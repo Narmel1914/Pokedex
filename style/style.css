@@ -163,15 +163,24 @@ img[id^="dialog-image-"] {
 }
 
 .pokemon_wrapper_cards {
-  width: 256px;
-  height: 128px;
+  width: 320px;
+  height: auto;
   display: flex;
   flex-direction: column;
   align-content: center;
   justify-content: center;
-  border: 2px solid red;
   gap: 20px;
   border-radius: 30px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  cursor: pointer;
+  border-radius: 20px;
+}
+.pokemon_wrapper_cards:hover {
+  transform: scale(1.05);
+  transform: translateY(-10px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
 }
 .card_poke_top {
   display: flex;
