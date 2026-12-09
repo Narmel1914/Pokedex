@@ -115,7 +115,7 @@
   .search-icon {
     color: #080808;
     font-size: 16px;
-    transform: translateX(-100px);
+    transform: translateX(-50px);
   }
   .logo_titel > h3 {
     font-size: 24px;
@@ -298,5 +298,10 @@
   }
   .tab-content.active {
     max-width: 250px;
+  }
+  .search-icon {
+    color: #080808;
+    font-size: 16px;
+    transform: translateX(-10px);
   }
 }
