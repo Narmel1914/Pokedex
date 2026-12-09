@@ -23,7 +23,7 @@ async function prepareDialogData(obj) {
 
     let evolutionNames = [];
     let currentChain = evolutionData.chain;
-
+    console.log(evolutionData.chain);
     while (currentChain) {
         evolutionNames.push(currentChain.species.name);
 
@@ -74,6 +74,8 @@ function closePokemonDialog() {
     document.getElementById("dialog").close();
 }
 
+
+
 function showDialogTab(event, tabName, ID) {
 
     event.preventDefault();
@@ -105,6 +107,7 @@ function showDialogTab(event, tabName, ID) {
         }, 50);
     }
 }
+
 
 
 function changeDialogPokemon(currentID, direction) {

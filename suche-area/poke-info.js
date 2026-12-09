@@ -253,34 +253,3 @@ function renderDialogChart(ID) {
 
 }
 
-/*
-function showDialogTab(event, tabName, ID) {
-    event.preventDefault();
-    const dialog = document.getElementById("dialog");
-
-
-    const allContents = dialog.querySelectorAll(".tab-content");
-    for (let i = 0; i < allContents.length; i++) {
-        allContents[i].classList.remove("active");
-    }
-
-
-    const selectedContent = document.getElementById("dialog-" + tabName + "-content");
-    if (selectedContent) {
-        selectedContent.classList.add("active");
-    }
-
-
-    const allLinks = dialog.querySelectorAll(".tab-link");
-    for (let i = 0; i < allLinks.length; i++) {
-        allLinks[i].classList.remove("active");
-    }
-    event.target.classList.add("active");
-
-
-    if (tabName === "stats") {
-        setTimeout(() => {
-            renderDialogChart(ID);
-        }, 50);
-    }
-} */

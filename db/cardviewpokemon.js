@@ -58,15 +58,15 @@ function getSingleImagetemplate(obj, ID, bgColor, typeName, iconUrl) {
                             </div>
                               
                         </div>
-                          <!-- 
-                        <div id="dialog-evolution-content" class="tab-content">
-                            <h5> Evolution </h5>
+                        <!--  
+                        <div id="dialog-evolution-content-${ID}" class="tab-content">
+                            <p> Evolution goes here... </p>
                         </div>
 
                         <div id="shiny-content-${ID}" class="tab-content">
-                            <p>The Shiny image goes here.</p>
-                        </div> -->
-
+                            <p>The Shiny image goes here...</p>
+                        </div>
+                        -->
                     </div>
 
                 </div>

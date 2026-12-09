@@ -131,8 +131,8 @@
   .carousel_single_pokemon {
     display: flex;
     justify-content: center;
-    padding: 20px;
-    margin: 0px 0px;
+
+    margin: 5px 10px;
   }
   .card_poke_top {
     display: flex;
@@ -152,13 +152,33 @@
     width: 280px;
   }
   .overlay-pokemon-name {
-    max-width: 350px;
+    max-width: 400px;
     width: 100%;
   }
   .card_poke_bottom {
-    max-width: 300px;
+    max-width: 240px;
     width: 100%;
-    height: 279px;
+    height: auto;
+    float: left;
+  }
+  .card_poke_top {
+    display: flex;
+    width: 220px;
+    height: auto;
+  }
+
+  img[id^="dialog-image-"] {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+  }
+  .poke_view_top {
+    max-width: 320px;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
   }
 }
 
@@ -197,7 +217,14 @@
     max-width: 300px;
     overflow-y: hidden;
   }
-
+  .poke_view_top {
+    max-width: 260px;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+  }
   .menu_poke {
     display: flex;
     justify-content: center;
@@ -215,12 +242,11 @@
     font-size: 12px;
   }
   .carousel_single_pokemon {
-    max-width: 200px;
+    max-width: 280px;
     width: 100%;
     display: flex;
     justify-content: center;
-    padding: 20px;
-    margin: 1px 2px;
+    padding: 10px;
     border-radius: 15px;
     position: relative;
   }
@@ -229,21 +255,32 @@
     width: 100%;
   }
   .card_poke_bottom {
-    max-width: 240px;
+    max-width: 280px;
     width: 100%;
-    height: 279px;
+    height: auto;
     float: left;
     transform: translateX(-5px);
   }
   .card_poke_top {
     display: flex;
-    width: 220px;
-    height: 220px;
+    width: 250px;
+    height: auto;
   }
-}
+
   img[id^="dialog-image-"] {
     width: 120px;
-    height: 120px;
+    height: auto;
     object-fit: cover;
+  }
+  .overlay-pokemon-name {
+    max-width: 300px;
+    width: 100%;
+  }
+  .tab-link {
+    text-decoration: none;
+    color: #000;
+    font-size: 14px;
+    padding: 10px 5px;
+    font-weight: 100;
   }
 }

@@ -45,6 +45,7 @@ function getDialogTemplate(data, ID) {
                     <tr><th>Height</th><td>${data.height}</td></tr>
                     <tr><th>Weight</th><td>${data.weight}</td></tr>
                     <tr><th>Abilities</th><td >${data.abilities}</td></tr>
+                    
                 </table>
             </div> 
 
