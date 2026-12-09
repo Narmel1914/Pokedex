@@ -8,7 +8,7 @@ let allDataResovlved = [];
 let listNames = [];
 
 let OFFSET_INDEX = 0;
-let LIMIT_LOADING = 20; // maximal avalaible  10000;
+let LIMIT_LOADING = 20; // maximal avalaible 10000;
 const NUMBER_OF_CALLS = 1;
 
 const typeColors = {
@@ -124,13 +124,6 @@ function disableLoadingSpinner() {
     mainRef.style.display = 'none';
 }
 
-/*async function loadAllPokemon() {
-
-    for (let j = 1; j <= NUMBER_OF_CALLS; j++) {
-        //console.log("Call Api n°" + j + " — offset = " + OFFSET_INDEX);
-        await listPokemon();
-    }
-}*/
 
 async function loadAllPokemon() {
 
