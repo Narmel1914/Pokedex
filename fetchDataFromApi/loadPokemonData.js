@@ -41,39 +41,21 @@ const typeUrlMap = {
 function init() {
     loadAllPokemon();
     filterAndsShowsNames();
-
 }
 
 
 async function listPokemon() {
 
-    //const url = `https://pokeapi.co/api/v2/pokemon/?limit=${LIMIT_LOADING}&offset=${OFFSET_INDEX}`;
     const url = `https://pokeapi.co/api/v2/pokemon/?limit=${LIMIT_LOADING}&offset=${OFFSET_INDEX}`;
-
     showLoadingSpinner();
     try {
         await new Promise(r => setTimeout(r, 1500));
-
         const response = await fetch(url);
         let data = await response.json();
-
         allPokemonNamesList = data.results;
         let allDataImage = data.results.map(callbackFunction);
-
         allDataResovlved = await Promise.all(allDataImage);
-
-        for (let i = 0; i < allDataResovlved.length; i++) {
-            const pokemonData = allDataResovlved[i];
-            const typeName = pokemonData.types[0].type.name;
-            const iconUrl = await getTypeIcon(typeName);
-
-            const index = allPokemeonImages.length;
-            allPokemeonImages.push(pokemonData);
-
-            displayOfListPokemon(index, typeName, iconUrl);
-            listNamePokemon(index);
-        }
-
+        allData(allDataResovlved)
         OFFSET_INDEX += LIMIT_LOADING;
     } catch (error) {
         console.error(error);
@@ -84,15 +66,30 @@ async function listPokemon() {
     OFFSET_INDEX += LIMIT_LOADING
 }
 
+
+async function allData(obj) {
+
+    for (let i = 0; i < obj.length; i++) {
+        const pokemonData = obj[i];
+        const typeName = pokemonData.types[0].type.name;
+        const iconUrl = await getTypeIcon(typeName);
+        const index = allPokemeonImages.length;
+        allPokemeonImages.push(pokemonData);
+        displayOfListPokemon(index, typeName, iconUrl);
+        listNamePokemon(index);
+    }
+}
+
+
 async function callbackFunction(singlePokedata) {
     let reponse = await fetch(singlePokedata.url);
     return await reponse.json();
 }
 
 
-
 //display download data
 function displayOfListPokemon(ID, typeName, iconUrl) {
+
     const pokemon = allPokemeonImages[ID];
     const mainType = pokemon.types[0].type.name;
     const bgColor = typeColors[mainType] || "#68A090";
@@ -113,27 +110,30 @@ async function getTypeIcon(typeName) {
     return iconUrl;
 }
 
-
+// display loading process
 function showLoadingSpinner() {
-    let mainRef = document.getElementById('loading-poke')
-    mainRef.style.display = 'flex';
+
+    let mainRef = document.getElementById('loading-poke');
+    if (mainRef) mainRef.style.display = 'flex';
+    const container = document.querySelector('.container-wrapper');
+    if (container) container.classList.add('is-loading');
 }
 
 
+// desable loading process
 function disableLoadingSpinner() {
-    let mainRef = document.getElementById('loading-poke')
-    mainRef.style.display = 'none';
-}
 
+    let mainRef = document.getElementById('loading-poke');
+    if (mainRef) mainRef.style.display = 'none';
+    const container = document.querySelector('.container-wrapper');
+    if (container) container.classList.remove('is-loading');
+}
 
 
 async function loadAllPokemon() {
 
     const btn = document.getElementById("load-more-button");
-
-
     if (btn) btn.disabled = true;
-
     try {
         for (let j = 1; j <= NUMBER_OF_CALLS; j++) {
             await listPokemon();
@@ -148,12 +148,11 @@ async function loadAllPokemon() {
 
 
 function listNamePokemon(ID) {
-
-    const namePokeRef = document.getElementById('name_pokemon-' + ID) // get current name
-
+    // get current name
+    const namePokeRef = document.getElementById('name_pokemon-' + ID)
     const singleNameRef = namePokeRef.textContent;
     listNames.push(singleNameRef);
-    //console.table(listNames);
+
 
 }
 

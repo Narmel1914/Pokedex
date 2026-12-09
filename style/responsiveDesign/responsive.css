@@ -1,0 +1,246 @@
+@media screen and (max-width: 1920px) {
+  header {
+    padding: 0px max(120px, calc(50% - 720px));
+  }
+
+  footer {
+    padding: 0px max(120px, calc(50% - 720px));
+  }
+}
+
+@media screen and (max-width: 1440px) {
+  header {
+    padding: 0px max(120px, calc(50% - 720px));
+  }
+
+  .content_header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .header-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .shiny-image-container {
+    position: relative;
+    top: -50px;
+    display: flex;
+  }
+  .downnav input[type="text"] {
+    display: flex;
+    float: left;
+    padding: 1px;
+    border: none;
+    margin-right: 16px;
+    font-size: 16px;
+    width: 100%;
+    max-width: 200px;
+  }
+  .input_area {
+    max-width: 200px;
+    width: 50%;
+  }
+  .search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 180px;
+    max-width: 200px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  header {
+    padding: 0 16px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+  }
+
+  #content {
+    padding-top: 70px;
+  }
+
+  .header-content {
+    width: 100%;
+    height: 55px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .logo_titel > h3 {
+    font-size: 20px;
+  }
+
+  .logo-poke {
+    max-width: 30px;
+    max-height: 30px;
+  }
+
+  .downnav {
+    max-width: 180px;
+    padding: 10px 0;
+  }
+
+  .search-wrapper {
+    width: 100%;
+  }
+
+  .search-input {
+    font-size: 14px;
+    padding: 8px 35px 8px 15px;
+  }
+
+  .search-icon {
+    color: #080808;
+    font-size: 16px;
+    transform: translateX(-30px);
+  }
+
+  .poke_view_top {
+    width: 100%;
+    padding: 10px;
+    gap: 15px;
+  }
+
+  .card_poke_top {
+    width: 100%;
+    max-width: 310px;
+    height: auto;
+    min-height: 220px;
+  }
+
+  .poke-image-container img {
+    width: 110px;
+    height: 110px;
+  }
+
+  dialog {
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .dialog-image {
+    width: 120px;
+    height: 120px;
+  }
+
+  .menu_poke {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .tab-link {
+    font-size: 13px;
+    padding: 8px 4px;
+  }
+
+  .chart-container {
+    width: 100%;
+    height: 200px;
+  }
+}
+
+@media screen and (max-width: 320px) {
+  .header-content {
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    gap: 5px;
+    padding-bottom: 5px;
+  }
+
+  #content {
+    padding-top: 100px;
+  }
+
+  .logo_titel > h3 {
+    font-size: 18px;
+  }
+
+  .downnav {
+    max-width: 100%;
+    padding: 5px 0;
+  }
+
+  .search-wrapper {
+    width: 100%;
+  }
+
+  .search-input {
+    font-size: 12px;
+  }
+
+  .search-icon {
+    transform: translateX(-15px);
+  }
+
+  .card_poke_top {
+    max-width: 300px;
+    padding: 15px;
+  }
+
+  .poke-name {
+    font-size: 20px;
+    top: 35px;
+  }
+
+  .poke-id {
+    font-size: 14px;
+  }
+
+  .type-text-badge {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+
+  .poke-image-container img {
+    width: 90px;
+    height: 90px;
+  }
+
+  dialog {
+    width: 95%;
+  }
+
+  .menu_poke {
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .tab-link {
+    font-size: 12px;
+    padding: 6px 2px;
+  }
+
+  .modal-stats-table th,
+  .modal-stats-table td {
+    font-size: 14px;
+  }
+
+  .chart-container {
+    height: 180px;
+  }
+
+  .btn-more-data {
+    width: 90%;
+    font-size: 18px;
+  }
+  .tab-link {
+    font-size: 12px;
+    font-weight: 300;
+  }
+  .modal-info {
+    max-width: 300px;
+    padding: 0 10px 10px 10px;
+    background-color: #fff;
+  }
+}

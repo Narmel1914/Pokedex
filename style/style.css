@@ -8,7 +8,11 @@
 
 body {
   width: 100%;
-  height: auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #06171e;
+  margin: 0;
 }
 
 header {
@@ -16,19 +20,21 @@ header {
   height: 55px;
   display: flex;
   align-items: center;
+  justify-content: center;
   background-color: #09212a;
 }
 
 #content {
+  flex: 1;
   background-color: #06171e;
-  height: calc(100vh - 146px);
+
+  min-height: calc(100vh - 146px);
+  height: auto;
   width: 100%;
   display: flex;
   flex-direction: column;
-  align-self: center;
-  justify-self: center;
+  align-items: center;
   gap: 30px;
-  padding: 0 20px;
 }
 h1 {
   color: white;
@@ -40,6 +46,9 @@ h1 {
   display: flex;
   flex-direction: row;
   align-items: center;
+  align-items: center;
+  align-self: center;
+  justify-self: center;
   gap: 2px;
 }
 
@@ -60,37 +69,41 @@ h1 {
 }
 #loading-poke {
   display: flex;
-  justify-content: center;
   align-items: center;
-  margin: 40px auto;
-  position: absolute;
+  margin: 200px auto;
+  position: relative;
+  top: 100px;
+  bottom: 0%;
+  left: 0;
+  right: 0;
   inset: 0;
 }
 
 .spinner-border {
   display: flex;
   justify-content: center;
-  padding: 32px;
+  align-content: center;
 }
 .poke_view_top {
   width: 100%;
   display: flex;
-  flex-direction: row;
-  gap: 20px;
   flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  height: auto;
+  padding: 20px;
   position: relative;
 }
 .carousel_single_pokemon {
   width: 100%;
-  max-width: 320px;
+  max-width: 250px;
+  height: 200px;
   display: flex;
   flex-direction: row;
   align-self: center;
   justify-self: center;
   align-items: center;
   gap: 2px;
-
-  overflow: hidden;
 }
 .icon_bg_poke {
   display: flex;
@@ -100,32 +113,41 @@ button:not(:disabled) {
   cursor: pointer;
   border: none;
   color: #06171e;
-  transform: translateX(-10px);
 }
 #name_pokemon- {
   background-color: #09212a;
 }
 
 img[id^="dialog-image-"] {
-  width: 200px;
-  height: 200px;
+  max-width: 120px;
+  max-height: 120px;
   object-fit: cover;
+}
+
+.download_from_api {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 40px;
+  margin-bottom: 60px;
 }
 .footer_wrapper {
   background-color: #09212a;
+  padding: 20px 0; /* Remplace le height: 120px pour être plus flexible */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: auto;
 }
 
 .content_footer {
+  max-width: 225px;
   width: 100%;
   margin-top: -1px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-self: center;
-}
-
-.content_footer {
-  width: 225px;
 }
 
 .footer_top {
@@ -159,26 +181,31 @@ img[id^="dialog-image-"] {
 
 .poke_view_top {
   width: 100%;
-  height: 100px;
+  height: auto;
   display: flex;
+  flex-wrap: wrap;
   flex-direction: row;
-  justify-content: space-around;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
 }
 
-.pokemon_wrapper_cards {
+.pokemon_wrapper_card {
   width: 100%;
+  max-width: 300px;
+
   height: auto;
   display: flex;
   flex-direction: column;
   align-content: center;
   justify-content: center;
   gap: 20px;
-  border-radius: 30px;
+  border-radius: 20px;
+  cursor: pointer;
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
-  cursor: pointer;
-  border-radius: 20px;
 }
 .pokemon_wrapper_cards:hover {
   transform: scale(1.05);
@@ -186,19 +213,94 @@ img[id^="dialog-image-"] {
   box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
 }
 .card_poke_top {
-  display: flex;
-  width: 300px;
-  height: 300px;
-
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border-radius: 20px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
 
-  align-items: center;
-  justify-items: center;
-
-  border-top-right-radius: 30px;
-  border-top-left-radius: 30px;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
+.card_poke_top:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+.poke-id {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.poke-name {
+  position: absolute;
+  top: 40px;
+  left: 20px;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 900;
+  text-transform: capitalize;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.poke-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: auto;
+  width: 100%;
+}
+
+.poke-types-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.type-text-badge {
+  padding: 5px 15px;
+  border-radius: 20px;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  text-transform: capitalize;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.poke-image-container {
+  width: 130px;
+  height: 130px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
+}
+.poke-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.poke-image-container img:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+.pokemon_wrapper_cards:hover .poke-image-container {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+/*
 .card_poke_bottom {
   width: 300px;
   height: 279px;
@@ -207,13 +309,13 @@ img[id^="dialog-image-"] {
 }
 .menu_poke {
   width: 100%;
-  display: flex;
+  display: none;
   border: 2px solid #09212a;
   background-color: #09212a;
   justify-content: center;
   align-content: center;
   gap: 10px;
-}
+}*/
 .name_id_pokemon {
   max-width: 320px;
   display: flex;
@@ -243,15 +345,30 @@ img[id^="dialog-image-"] {
 .overlay-pokemon-name {
   max-width: 1440px;
   width: 100%;
-  height: 75vh;
+
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border: 3px solid #06171e;
-  border-radius: 30px;
-  overflow-y: auto;
 }
-
+.container-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1300px;
+  width: 90%;
+  padding: 10px 0;
+  border: 3px solid #06171e;
+  border-radius: 20px;
+  box-sizing: border-box;
+  margin-bottom: 40px;
+  transition: background-color 0.3s ease;
+  margin: 30px auto;
+  padding: 20px;
+}
+.container-wrapper.is-loading {
+  background-color: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
 .btn-more-data {
   cursor: pointer;
   width: 250px;
