@@ -81,7 +81,7 @@ async function listPokemon() {
     finally {
         disableLoadingSpinner();
     }
-
+    OFFSET_INDEX += LIMIT_LOADING
 }
 
 async function callbackFunction(singlePokedata) {
