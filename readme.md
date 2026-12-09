@@ -21,11 +21,10 @@ An interactive web application that allows you to browse, search, and discover P
 - Pagination: A "Getting-more-data" button allows you to load the next batch of 20 Pokémon.
 
 - Detail Modal: Click on a Pokémon's image to open a popup (dialog) containing:
-
-  --About tab: Height, weight, and abilities.
-  --Base Stats: A horizontal bar chart generated with Chart.js.
-  --Evolution: The full evolution chain.
-  --Shiny: The Pokémon's shiny (alternate color) image.
+  - About tab: Height, weight, and abilities.
+  - Base Stats: A horizontal bar chart generated with Chart.js.
+  - Evolution: The full evolution chain.
+  - Shiny: The Pokémon's shiny (alternate color) image.
 
 - Navigation: "Previous" and "Next" arrows directly inside the popup to switch between Pokémon without closing it.
 
@@ -33,6 +32,7 @@ An interactive web application that allows you to browse, search, and discover P
 
 - Animations: Card zoom effect on hover and a custom loading spinner.
 
+```
 ## Prerequisites
 
 - You don't need to install heavy software to run this project. You just need:
@@ -43,6 +43,8 @@ An interactive web application that allows you to browse, search, and discover P
 
 - The Live Server extension (in VS Code) to run the project safely (prevents CORS issues).
 
+```
+
 ## Installation
 
 1. Clone the project:
@@ -50,15 +52,14 @@ An interactive web application that allows you to browse, search, and discover P
 `bash git clone https://github.com/your-username/pokedex.git` 2. Open the folder in Visual Studio Code.
 
 3. Start the local server:
+   - Right-click on the index.html file.
 
-   --Right-click on the index.html file.
-
-   --Select "Open with Live Server" (or click "Go Live" in the bottom right corner of VS Code).
+   - Select "Open with Live Server" (or click "Go Live" in the bottom right corner of VS Code).
 
 4. Your browser should automatically open at http://127.0.0.1:5500/index.html.
+   - (Important: If you just double-click index.html to open it, the API requests will likely be blocked by browser security rules, resulting in CORS errors).
 
-   --(Important: If you just double-click index.html to open it, the API requests will likely be blocked by browser security rules, resulting in CORS errors).
-
+```
 ## Usage
 
 1. Browse: Scroll to view the Pokémon. Click "Getting-more-data" to load more.
@@ -68,12 +69,11 @@ An interactive web application that allows you to browse, search, and discover P
 3. View Details: Click on a Pokémon's image. A popup will open.
 
 4. Explore the Popup:
+   - Click the tabs (About, Base Stats, Evolution, Shiny) to switch content.
 
-   --Click the tabs (About, Base Stats, Evolution, Shiny) to switch content.
+   - Use the ❮ and ❯ arrows to view the previous or next Pokémon.
 
-   --Use the ❮ and ❯ arrows to view the previous or next Pokémon.
-
-   --Click the ✖ button or outside the box to close it.
+   - Click the ✖ button or outside the box to close it.
 
 ## Project Structure
 
@@ -99,7 +99,7 @@ Pokedex/
 │ ├── search-area.css # Search bar styles
 │ ├── responsive.css # Media queries for phones and tablets
 │
-└──  assets/ # Images, icons, and logos
+└── assets/ # Images, icons, and logos
 
 ```
 
@@ -111,17 +111,18 @@ Pokedex/
 
 **Problem:** The Base Stats chart is empty or invisible.
 
-**--Solution:** This is usually a sizing issue. Make sure the .chart-container in your CSS has a defined height (e.g., height: 250px). Also, check that the Chart.js library is properly loaded in the <head> of your index.html.
+**- Solution:** This is usually a sizing issue. Make sure the .chart-container in your CSS has a defined height (e.g., height: 250px). Also, check that the Chart.js library is properly loaded in the <head> of your index.html.
 
 **Problem:** The search doesn't find my Pokémon.
 
-**--Solution:** Remember that the search only activates after typing at least 3 characters. Also, double-check your spelling (e.g., type char to find charmander).
+**- Solution:** Remember that the search only activates after typing at least 3 characters. Also, double-check your spelling (e.g., type char to find charmander).
 
 **Problem:** The Shiny image or Evolution tab doesn't load.
 
-**--Solution:** Check the console _(F12)_ for errors. The PokéAPI can sometimes be slow. Make sure you have await before your fetch calls in the prepareDialogData function.
+**- Solution:** Check the console **(F12)** for errors. The PokéAPI can sometimes be slow. Make sure you have await before your fetch calls in the prepareDialogData function.
 
 ```
 
+```
 
 ```
