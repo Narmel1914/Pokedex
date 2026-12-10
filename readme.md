@@ -76,35 +76,21 @@ An interactive web application that allows you to browse, search, and discover P
 Here is how the code is organized:
 
 ```
-📁 Pokedex/
+📁 Projekt-Pokedex-JavaScript/
 │
-├── 📁 assets/                    # Contains images, icons, and logos
+├── 📁 Pokedex/                  # Main project folder
+│   │
+│   ├── 📁 assets/               # Images, icons, and logos
+│   ├── 📁 script/               # Modules and API logic (fetch, popup, etc.)
+│   ├── 📁 style/                # External CSS files (responsive, dialog, etc.)
+│   │
+│   ├── 📄 .gitignore            # Files to be ignored by Git (e.g., node_modules)
+│   ├── 📄 index.html            # The main HTML entry point of the application
+│   ├── 📄 readme.md             # Project documentation
+│   ├── 📄 script.js             # Main JavaScript file (initialization)
+│   └── 📄 style.css             # Main CSS file (global styles)
 │
-├── 📁 fetchDataFromApi/          # API data fetching logic
-│   ├── 📄 cardViewPokemon.js     # Function that generates the HTML for the Pokémon cards
-│   └── 📄 loadPokemonData.js     # Fetch requests and API data loading
-│
-├── 📁 script/                    # Main scripts and popup management
-│   ├── 📁 dialogScript/          # Dedicated folder for the dialog box
-│   │   └── 📄 dialogBoxTemplate.js # HTML template for the popup (About, Stats, etc.)
-│   ├── 📄 index.html             # The main page of the website
-│   └── 📄 script.js              # Initialization script and general functions
-│
-├── 📁 style/                     # All CSS files
-│   ├── 📁 dialogCss/             # Popup-specific styles
-│   │   └── 📄 dialogbox.css
-│   ├── 📁 InfoPoke/              # Styles for charts and info tables
-│   ├── 📁 responsiveDesign/      # Media queries for phones and tablets
-│   │   └── 📄 responsive.css
-│   ├── 📄 searchInput.css        # Search bar styles
-│   └── 📄 style.css              # Global styles (Header, Body, Cards)
-│
-├── 📁 suche-area/                # Search area folder
-│   ├── 📄 poke-info.js           # Utility functions (stats, height, weight formatting)
-│   └── 📄 suchepokemeon.js       # Search bar filtering logic
-│
-├── 📄 .gitignore                 # Files ignored by Git
-└── 📄 readme.md                  # Project documentation
+└── 📁 node_modules/             # Project dependencies (ignored by Git)
 ```
 
 ## Troubleshooting
