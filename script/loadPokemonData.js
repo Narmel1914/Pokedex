@@ -38,6 +38,7 @@ const typeUrlMap = {
     bug: "12", rock: "13", ghost: "14", dragon: "15", dark: "16", steel: "17", fairy: "18"
 };
 
+
 function init() {
     loadAllPokemon();
     filterAndsShowsNames();
@@ -147,12 +148,19 @@ async function loadAllPokemon() {
 }
 
 
+function capitalizeFirstLetter(name) {
+    if (!name) return "";
+    const firstLetter = name.charAt(0).toUpperCase();
+    const restOfWord = name.slice(1);
+    return firstLetter + restOfWord;
+}
+
+
 function listNamePokemon(ID) {
-    // get current name
     const namePokeRef = document.getElementById('name_pokemon-' + ID)
     const singleNameRef = namePokeRef.textContent;
-    listNames.push(singleNameRef);
-
+    const capitalizedName = capitalizeFirstLetter(singleNameRef);
+    listNames.push(capitalizedName);
 
 }
 

@@ -1,5 +1,4 @@
 
-
 function getInfoInInch(ID) {
 
     const inch = 2.54;
@@ -57,7 +56,7 @@ function renderChart(ID) {
     if (canvas.chart) {
         canvas.chart.destroy();
     }
-    // config chart bar
+
     canvas.chart = new Chart(canvas, {
         type: 'bar',
         data: {
@@ -136,26 +135,38 @@ function showTab(event, id, tabName) {
 
     event.preventDefault();
     const card = document.getElementById("pokemon_wrapper_" + id);
-
     const allContents = card.querySelectorAll(".tab-content");
-    for (let i = 0; i < allContents.length; i++) {
-        allContents[i].classList.remove("active");
-    }
-
-
+    getSingleContent(allContents);
     const selectedContent = document.getElementById(tabName + "-content-" + id);
-    if (selectedContent) {
-        selectedContent.classList.add("active");
-    }
-
-
+    getSelectedContent(selectedContent);
     const allLinks = card.querySelectorAll(".tab-link");
-    for (let i = 0; i < allLinks.length; i++) {
-        allLinks[i].classList.remove("active");
-    }
+    getLinks(allLinks)
     event.target.classList.add("active");
     if (tabName === "stats") {
         renderChart(id);
+    }
+}
+
+
+function getSingleContent(obj) {
+
+    for (let i = 0; i < obj.length; i++) {
+        obj[i].classList.remove("active");
+    }
+}
+
+function getSelectedContent(obj) {
+
+    if (obj) {
+        obj.classList.add("active");
+    }
+}
+
+
+function getLinks(obj) {
+
+    for (let i = 0; i < obj.length; i++) {
+        obj[i].classList.remove("active");
     }
 }
 
@@ -169,7 +180,7 @@ function renderDialogChart(ID) {
     if (canvas.chart) {
         canvas.chart.destroy();
     }
-    // config chart bar
+
     canvas.chart = new Chart(canvas, {
         type: 'bar',
         data: {

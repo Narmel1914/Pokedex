@@ -5,7 +5,7 @@ async function prepareDialogData(obj) {
     const bgColor = typeColors[mainType] || "#68A090";
     const typesWithIcones = await getTypesIcons(obj);
     const evolutionNames = await getEvolutionData(obj);
-    // image shiny load
+
     const shinyImage = obj.sprites.other.home.front_shiny;
     return {
         id: obj.id,
@@ -117,13 +117,29 @@ function getAllLinks(event, params, obj, ID) {
 
 }
 
-
 function changeDialogPokemon(currentID, direction) {
-
-    const newID = currentID + direction;
-    if (newID >= 0 && newID < allPokemeonImages.length) {
-        openPokemonDialog(newID);
-    } else {
-        console.log("Success");
+    let newID = currentID + direction;
+    if (newID < 0) {
+        newID = allPokemeonImages.length - 1;
+        showToastMessage("Passage au dernier Pokémon ! 🚀");
     }
+    else if (newID >= allPokemeonImages.length) {
+        newID = 0; showToastMessage("Retour au premier Pokémon ! 🔄");
+    }
+
+    openPokemonDialog(newID);
+}
+
+function showToastMessage(text) {
+    const dialog = document.getElementById("dialog");
+    if (!dialog) return;
+    const oldMessage = dialog.querySelector(".toast-message");
+    if (oldMessage) oldMessage.remove();
+    const toast = document.createElement("div");
+    toast.className = "toast-message";
+    toast.textContent = text;
+    dialog.appendChild(toast);
+    setTimeout(() => {
+        toast.remove();
+    }, 2500);
 }

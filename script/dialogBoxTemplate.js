@@ -1,34 +1,34 @@
 function getDialogTemplate(data, ID) {
     return /*html*/ `
-        <button class="modal-close-btn" id="close-dialog-button" aria-label="close-dialog" onclick="closePokemonDialog()">✖</button>
-    
-        
         <div class="card_poke_top" style="background-color: ${data.bgColor}">
-            
-            <div id="overlay-pokemon-name" class="poke-id">#${data.id}</div>
-            <div id="name_pokemon" class="poke-name">${data.name}</div>
+            <div class="dialog-header">
+                <div class="poke-title-area">
+                    <span class="poke-id">#${data.id}</span>
+                    <span class="poke-name" id="name_pokemon">${data.name}</span>
+                </div>
+                <button class="modal-close-btn" id="close-dialog-button" aria-label="close-dialog" onclick="closePokemonDialog()">✖</button>
+            </div>
 
             <div class="poke-card-bottom">
-                <div class="poke-types-text">
-                    ${data.types.map(t => `
-                        <span class="type-text-badge" style="background-color: rgba(255, 255, 255, 0.3);">
-                            ${t.name}
-                        </span>
-                    `).join('')}
+                <div class="poke-left-side">
+                        <button id="prev-button" class="arrow"  aria-label="preview-poke" onclick="changeDialogPokemon(${ID}, -1)">&#10094;</button>
+                        
+                        <div class="poke-types-text">
+                            ${data.types.map(t => `
+                                <span class="type-text-badge" style="background-color: rgba(255, 255, 255, 0.3);">
+                                    ${t.name}
+                                </span>
+                            `).join('')}
+                        </div>
                 </div>
-
-              
-                <div class="poke-image-container" style="position: relative;">
-                    <button id="prev-button" class="arrow arrow-left" aria-label="preview-poke" onclick="changeDialogPokemon(${ID}, -1)">&#10094;</button>
-                    
+                <div class="poke-image-container" >
                     <img id="dialog-image" class="dialog-image" src="${data.image}" alt="${data.name}">
-                    
-                    <button id="next-button" class="arrow arrow-right" aria-label="next-poke" onclick="changeDialogPokemon(${ID}, 1)">&#10095;</button>
+
                 </div>
+                 <button id="next-button" class="arrow arrow-right"   aria-label="next-poke" onclick="changeDialogPokemon(${ID}, 1)">&#10095;</button>
             </div>
         </div>
-
-
+   
         <div class="modal-info">
             <div class="menu_poke" id="dialog-menu">
                     <a href="#" class="tab-link active" onclick="showDialogTab(event, 'about', ${ID})">About</a>

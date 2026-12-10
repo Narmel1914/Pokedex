@@ -1,11 +1,10 @@
 let allNames = listNames; // soucrce where we are will filter
 let currentNames = []; // Actual value
-
-//  filter function
-
 let filter;
 
+//  filter function
 filterAndsShowsNames();
+
 
 function filterAndsShowsNames() {
 
@@ -30,13 +29,13 @@ function filterAndsShowsNames() {
 }
 
 
-function getAllPokeName(params) {
+async function getAllPokeName(params) {
 
     for (let i = 0; i < params.length; i++) {
         const match = params[i];
         let index = allPokemeonImages.findIndex(p => p.name === match.name);
         if (index === -1) {
-            const response = fetch(match.url);
+            const response = await fetch(match.url);
             const data = response.json();
             index = allPokemeonImages.length;
             allPokemeonImages.push(data);

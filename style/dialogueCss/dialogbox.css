@@ -1,6 +1,6 @@
 dialog {
   border: none;
-  border-radius: 20px;
+  border-radius: 30px;
   padding: 0;
   width: 90%;
   max-width: 320px;
@@ -35,10 +35,6 @@ dialog::backdrop {
 
 .modal-close-btn:hover {
   background: rgba(255, 255, 255, 0.6);
-}
-
-.card_poke_top {
-  position: relative;
 }
 
 .name_id_pokemon {
@@ -84,7 +80,13 @@ dialog::backdrop {
 
 .modal-info {
   padding: 0 20px 20px 20px;
+  height: 320px;
   background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border-top-right-radius: 30px;
+  border-top-left-radius: 30px;
 }
 
 .menu_poke {
@@ -181,14 +183,13 @@ dialog::backdrop {
 }
 
 #dialog-stats-content {
-  padding: 10px;
+  padding: 1px;
 }
 
 .prev-button {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-
   background-color: rgba(255, 255, 255, 0.3);
   color: black;
   border: none;
@@ -290,19 +291,45 @@ dialog::backdrop {
   text-transform: capitalize;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
+
 .card_poke_top {
-  position: relative;
+  max-width: 320px;
   width: 100%;
   height: 200px;
-
+  border-radius: 20px;
   padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  position: relative;
   border-bottom-left-radius: 20px;
   border-bottom-right-radius: 20px;
-  cursor: pointer;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+}
+
+.toast-message {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease-out;
+  white-space: nowrap;
+  z-index: 100;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
