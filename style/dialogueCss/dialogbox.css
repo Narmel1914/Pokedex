@@ -123,6 +123,7 @@ dialog::backdrop {
 
 .modal-stats-table th {
   text-align: left;
+  vertical-align: top;
   color: #777;
   padding: 8px 0;
 }

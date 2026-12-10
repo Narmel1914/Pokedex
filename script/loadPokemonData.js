@@ -157,6 +157,7 @@ function capitalizeFirstLetter(name) {
 
 
 function listNamePokemon(ID) {
+
     const namePokeRef = document.getElementById('name_pokemon-' + ID)
     const singleNameRef = namePokeRef.textContent;
     const capitalizedName = capitalizeFirstLetter(singleNameRef);
