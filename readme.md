@@ -46,7 +46,9 @@ An interactive web application that allows you to browse, search, and discover P
 
 1. Clone the project:
 
-`bash git clone https://github.com/your-username/pokedex.git` 2. Open the folder in Visual Studio Code.
+`bash git clone https://github.com/Narmel1914/Pokedex.git`
+
+2. Open the folder in Visual Studio Code.
 
 3. Start the local server:
    - Right-click on the index.html file.
