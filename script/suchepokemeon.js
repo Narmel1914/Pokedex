@@ -11,7 +11,10 @@ function filterAndsShowsNames() {
     const inputElement = document.getElementById("search-input");
     const searchText = inputElement.value.trim().toLowerCase();
     const container = document.getElementById("pokemon_view_top");
+    const loadMoreBtn = document.getElementById("load-more-button");
+
     if (searchText.length < 3) {
+        if (loadMoreBtn) loadMoreBtn.style.display = "flex";
         container.innerHTML = "";
         for (let i = 0; i < allPokemeonImages.length; i++) {
             const pokemon = allPokemeonImages[i];
@@ -21,8 +24,15 @@ function filterAndsShowsNames() {
         }
         return;
     }
+    if (loadMoreBtn) loadMoreBtn.style.display = "none";
+    showLoadingSpinner();
+    setTimeout(() => {
+        disableLoadingSpinner();
+    }, 3);
+
     container.innerHTML = "<p> Please Wait the process.</p>";
     const results = allPokemonNamesList.filter(p => p.name.includes(searchText));
+
     container.innerHTML = "";
     const limitResults = results.slice(0, 20);
     getAllPokeName(limitResults);

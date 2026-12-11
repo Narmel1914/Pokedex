@@ -53,7 +53,7 @@ async function listPokemon() {
         await new Promise(r => setTimeout(r, 1500));
         const response = await fetch(url);
         let data = await response.json();
-        allPokemonNamesList = data.results;
+        allPokemonNamesList = allPokemonNamesList.concat(data.results);
         let allDataImage = data.results.map(callbackFunction);
         allDataResovlved = await Promise.all(allDataImage);
         allData(allDataResovlved)
