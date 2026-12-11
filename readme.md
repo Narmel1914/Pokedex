@@ -44,9 +44,7 @@ An interactive web application that allows you to browse, search, and discover P
 
 ## Installation
 
-1. Clone the project:
-
-`bash git clone https://github.com/Narmel1914/Pokedex.git`
+1. Clone the project: bash git clone https://github.com/Narmel1914/Pokedex.git
 
 2. Open the folder in Visual Studio Code.
 
