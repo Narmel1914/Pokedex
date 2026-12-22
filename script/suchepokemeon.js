@@ -24,6 +24,7 @@ function filterAndsShowsNames() {
         }
         return;
     }
+
     if (loadMoreBtn) loadMoreBtn.style.display = "none";
     showLoadingSpinner();
     setTimeout(() => {
